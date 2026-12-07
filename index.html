@@ -606,9 +606,10 @@ label.dm{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var
 .dtitle h2{margin:0;font-size:22px}
 .dsub{opacity:.85;font-size:13.5px}
 /* 2.0.2: שתי קוביות וחמישה גרפים בשורה אחת */
-.drow{display:grid;grid-template-columns:minmax(150px,.72fr) repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
-.kcol{display:flex;flex-direction:column;gap:10px}
-.kcol .kpi{flex:1;display:flex;flex-direction:column;justify-content:center}
+.krow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr);gap:10px}
+.kpi .spark{flex:none;margin-inline-start:auto;display:block}.spark .b1{fill:var(--sb)}.spark .cur{opacity:.55}.spark .sv{font-size:8.5px;fill:var(--muted)}
+.drow{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.4fr 1fr;gap:10px;align-items:stretch}
+.kpi.warn::before{background:var(--s-meas)}.kpi.warn .kv{color:var(--s-meas)}
 .drow .dcard{padding:11px 12px}
 .drow .dcard h3{font-size:14px}
 .drow .dnote{font-size:11px;margin:1px 0 6px}
@@ -621,12 +622,13 @@ dialog.proddlg{width:min(1180px,calc(100vw - 24px))}
 #pdTitle .pdpj{font-size:14px;font-weight:500;color:var(--muted)}
 .dash .plink,.scard .plink,details.arch .plink{color:inherit}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 8px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kvr{display:flex;align-items:center;gap:10px}.kvr .kv{flex:none}.kvr .ks{margin:0;line-height:1.3}
 .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--sb)}
-.kl{font-size:12.5px;color:var(--muted);font-weight:600}
-.kv{font-size:30px;font-weight:800;color:var(--sb);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kl{font-size:12px;color:var(--muted);font-weight:600}
+.kv{font-size:24px;font-weight:800;color:var(--sb);line-height:1.15;margin-top:1px;font-variant-numeric:tabular-nums}
 .kv small{font-size:15px;color:var(--muted);font-weight:600}
-.ks{font-size:12px;color:var(--muted);margin-top:2px}
+.ks{font-size:11.5px;color:var(--muted);margin-top:2px}
 .up{color:var(--okg);font-weight:700}.down{color:var(--s-meas);font-weight:700}
 .kbar{position:relative;height:8px;border-radius:99px;background:var(--sb3);margin-top:8px}
 .kbar i{position:absolute;inset:0 0 0 auto;border-radius:99px;background:var(--sb)}
@@ -638,12 +640,13 @@ dialog.proddlg{width:min(1180px,calc(100vw - 24px))}
 .dnote{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .dch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .dtot{font-size:13px;color:var(--muted)}.dtot b{color:var(--sb);font-size:15px}
-.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px -1px}
+.lgi{white-space:nowrap;unicode-bidi:isolate}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 0 -1px 4px}
 .lg.b1{background:var(--sb)}.lg.b2{background:var(--sb2)}
 svg.chart{width:100%;height:auto;display:block;font-family:inherit;overflow:visible;direction:ltr}
 svg.chart .lbl{font-size:11.5px;fill:var(--ink)}
 svg.chart .val{font-size:11.5px;font-weight:700;fill:var(--ink)}
 svg.chart .val.sm{font-size:9.5px}
+svg.chart .val.hit{fill:var(--okg)}svg.chart .pct{font-size:9.5px;font-weight:600;fill:var(--rep)}
 svg.chart .ax{font-size:10.5px;fill:var(--muted)}
 svg.chart .ax2{font-size:10px;fill:var(--muted)}
 svg.chart .delta{font-size:9.5px;fill:var(--muted)}
@@ -676,6 +679,7 @@ table.dt .oidc{font-weight:700;direction:ltr;text-align:right;white-space:nowrap
 .rm.stk{background:color-mix(in srgb,var(--s-meas) 18%,var(--surface));border-color:var(--s-meas)}
 table.dt.open td.stc{min-width:84px}
 table.dt.open td.stc b{display:block;color:var(--sb)}
+table.dt.open td{border-left:1px solid color-mix(in srgb,var(--line) 55%,var(--muted))}table.dt.open th{border-left:1px solid rgba(255,255,255,.45)}table.dt.open td:last-child,table.dt.open th:last-child{border-left:0}
 /* ארכיון */
 dialog.arch{width:min(980px,calc(100vw - 24px))}
 .archsearch{width:100%;margin-bottom:10px}
@@ -687,30 +691,17 @@ dialog.small{width:min(440px,calc(100vw - 24px))}
 #userName{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
 .uerr{color:var(--s-meas);font-size:13px;min-height:18px;margin:6px 0 0}
 @media (max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}.dgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:1180px){.drow{grid-template-columns:repeat(3,minmax(0,1fr))}.kcol{flex-direction:row}.kcol .kpi{flex:1}.drow>.kcol{grid-column:1/-1}}
+@media (max-width:1180px){.drow,.krow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1500px){.kpi .spark{display:none}}
+#printPages .kpi .spark{display:block!important}
 @media (max-width:760px){
   .kpis{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}
-  .drow{grid-template-columns:1fr}
+  .drow{grid-template-columns:1fr}.krow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dhead{padding:10px 14px}.dtitle h2{font-size:18px}.kv{font-size:24px}
   .scards{grid-template-columns:1fr}
   .stchip{font-size:14px;padding:8px 11px}
   .prod-t td.pw.z{display:none!important}
 }
-/* הדפסה / PDF של הדשבורד */
-@media print{
-  body.printdash header.top,body.printdash .printhead,body.printdash #controls,body.printdash .stale{display:none!important}
-  body.printdash main#main{padding:0!important}
-  body.printdash .dash{gap:8px}
-  body.printdash .kpis{grid-template-columns:repeat(6,1fr)}
-  body.printdash .dgrid{grid-template-columns:repeat(3,1fr)}
-  body.printdash .drow{grid-template-columns:minmax(110px,.72fr) repeat(5,minmax(0,1fr));gap:6px}
-  body.printdash .drow .dcard{padding:7px 8px}
-  body.printdash .dcard,body.printdash .kpi{box-shadow:none;break-inside:avoid}
-  body.printdash .dcard.wide{break-inside:auto}
-  body.printdash .dhead,body.printdash table.dt th,body.printdash .kpi::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body.printdash .tw{overflow:visible!important;border:0}
-}
-
 /* כותרת: שורה אחת גם עם לשונית ייצור וכפתור ארכיון */
 @media (max-width:1899px){.top-inner .btn.primary .lbl{display:none}}
 @media (max-width:1499px){.brand h1{font-size:15px}header.top .tabs .tab{padding:0 7px;font-size:13.5px}.upd .upd-l{display:none}}
@@ -721,34 +712,75 @@ dialog.small{width:min(440px,calc(100vw - 24px))}
 
 /* 2.0.3: הטבלאות בדשבורד, ו־PDF של הדשבורד בדף אחד */
 .dtables{display:flex;flex-direction:column;gap:14px}
-body.printdash .dash{width:1400px;max-width:none;gap:8px}
-body.printdash .dhead{padding:8px 14px;border-radius:10px}
-body.printdash .dlogo img{height:26px}
-body.printdash .dtitle h2{font-size:18px}
-body.printdash .dtables{display:grid;grid-template-columns:3fr 2fr;grid-template-areas:"open open" "fin stk";gap:8px;align-items:start}
-body.printdash .dtables:not(:has(.dstk)){grid-template-areas:"open open" "fin fin"}
-body.printdash .dopen{grid-area:open}body.printdash .dfin{grid-area:fin}body.printdash .dstk{grid-area:stk}
-body.printdash .dcard.wide{padding:8px 10px}
-body.printdash .dcard.wide h3{font-size:13.5px}
-body.printdash .dch{margin-bottom:4px}
-body.printdash .dtot .hint,body.printdash .dash .copybtn{display:none}
-body.printdash table.dt{font-size:11px}
-body.printdash table.dt th{padding:4px 6px;font-size:10.5px}
-body.printdash table.dt td{padding:3px 6px}
-body.printdash .rooms{gap:2px}
-body.printdash .rm{font-size:10px;padding:0 4px;border-radius:4px}
-body.printdash table.dt.open td.stc{min-width:0}
 @media print{
   @page{size:A4 landscape;margin:8mm}
-  body.printdash .dash{zoom:var(--dz,1)}
-  body.printdash .dcard.wide,body.printdash .dtables{break-inside:avoid}
 }
 /* בהדפסה הדשבורד תמיד באותה פריסה, בלי קשר לרוחב המסך או הדף */
-body.printdash .drow{grid-template-columns:minmax(120px,.72fr) repeat(5,minmax(0,1fr))!important;gap:8px!important}
-body.printdash .kcol{flex-direction:column!important;grid-column:auto!important}
-body.printdash .drow .dcard{padding:8px 9px!important}
-body.printdash .kv{font-size:28px!important}
-body.printdash .dhead{flex-direction:row!important}
+
+/* 2.0.4: PDF של הדשבורד – שני עמודים זהים לממשק, בפריסת מחשב קבועה בכל רוחב מסך */
+#printPages .krow{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr)!important}#printPages .drow{grid-template-columns:1fr 1.4fr 1fr 1.4fr 1fr!important}
+#printPages .dcard,#printPages .kpi{box-shadow:none!important;break-inside:avoid}
+#printPages .tw{overflow:visible!important;border:0!important;max-height:none!important}
+#printPages .dash{max-width:none!important;padding:0!important}
+@media screen{body.printpages{background:#fff}}
+
+/* 2.0.7: PDF / Excel / סיכום במייל – אייקון בלבד, השם מופיע במעבר עכבר */
+#sumBtn .lbl,#xlsBtn .lbl,#pdfBtn .lbl{display:none!important}
+/* כפתור מדידות + תג התראות */
+#measBtn{position:relative}
+.mbadge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--s-meas);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--surface)}
+.mbadge[hidden]{display:none}
+/* חלון המדידות */
+dialog.settings.measdlg{width:min(1600px,calc(100vw - 24px));height:calc(100vh - 40px);display:none;flex-direction:column}
+dialog.settings.measdlg[open]{display:flex}
+.measdlg .mtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line)}
+.measdlg .mtools .search{flex:0 1 340px}
+.measdlg .mtools .spacer{flex:1}
+.measdlg .mtools .toggle.warn{color:var(--s-meas);font-weight:600}
+.measdlg .sbody{flex:1;overflow:auto;min-height:0}
+/* 2.0.9: טבלת המדידות – שורה אחת לכל מדידה, קווים רציפים, כותרת דביקה ומיון בלחיצה */
+.measdlg .sbody{padding:0}
+.measdlg .mpad{padding:8px 18px}
+.measdlg .mcount{color:var(--muted);font-size:13px}
+table.meas{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12.5px}
+table.meas th,table.meas td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;vertical-align:middle;background:var(--surface)}
+table.meas th{position:sticky;top:0;z-index:2;background:var(--surface-2);font-weight:700;color:var(--ink);border-bottom:2px solid var(--line);cursor:pointer;user-select:none}
+table.meas th:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface-2))}
+table.meas th i{font-style:normal;margin-inline-start:4px;color:var(--muted);font-size:10px}
+table.meas th.on{color:var(--accent)}table.meas th.on i{color:var(--accent)}
+table.meas .num{text-align:center}
+table.meas td.mtr{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.meas td.mwide{max-width:300px}
+table.meas td.msub{color:var(--muted);font-size:11.5px}
+table.meas th.mck,table.meas td.mck{width:34px;text-align:center;position:sticky;inset-inline-start:0;z-index:1;cursor:default}
+table.meas th.mck{z-index:3}
+table.meas tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+table.meas tr.mbad td{background:color-mix(in srgb,var(--s-meas) 12%,var(--surface))}
+table.meas tr.mbad:hover td{background:color-mix(in srgb,var(--s-meas) 18%,var(--surface))}
+table.meas tr.mbad td.mwide{color:var(--s-meas)}
+table.meas tr.msel td{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+table.meas tr.mgone td{color:var(--muted)}
+table.meas td .ok{color:var(--s-pack)}
+table.meas .mmiss{color:var(--s-meas);font-weight:700}
+table.meas .rev{display:inline-block;background:var(--amber,#e39b2d);color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:11.5px}
+table.meas .rev0{color:var(--muted);font-size:11.5px}
+.mlegend{color:var(--s-meas);font-weight:700}
+.btn.danger:not(:disabled){border-color:var(--s-meas);color:var(--s-meas)}
+.btn.danger:not(:disabled):hover{background:var(--s-meas);color:#fff}
+/* 2.0.7: הכותרת בשורה אחת גם עם הלשונית "דוח ייצור" וכפתור המדידות */
+@media (max-width:1699px){.brand{display:none}}
+@media (max-width:1439px){header.top .tabs .tab .cnt{display:none}.top-inner{column-gap:6px}}
+@media (max-width:1279px){header.top .tabs .tab{padding:0 5px;font-size:13px}header.top .tabs .tab .dot{display:none}}
+/* 2.1.0: הלשונית "דוח מחיצות" – כפתור בכחול Stern, שונה משאר הלשוניות */
+header.top .tabs .tab.dashtab{background:var(--sbh,#006085);color:#fff;border-radius:999px;height:34px;align-self:center;padding:0 14px;margin-inline-start:6px;gap:7px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+header.top .tabs .tab.dashtab svg{width:16px;height:16px;flex:none}
+header.top .tabs .tab.dashtab:hover{filter:brightness(1.12)}
+header.top .tabs .tab.dashtab[aria-selected="true"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--sbh,#006085) 30%,transparent);border-bottom-color:transparent}
+header.top .tabs .tab.dashtab[aria-selected="true"]::after{display:none}
+@media (max-width:1279px){header.top .tabs .tab.dashtab{padding:0 10px}}
+/* 2.1.2: שורות שהתעלמו מהשגיאה שלהן */
+table.meas tr.mign td{color:var(--muted)}
+table.meas .mignb{display:inline-block;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;margin-inline-end:4px}
 
 </style>
 </head>
@@ -764,21 +796,24 @@ body.printdash .dhead{flex-direction:row!important}
     <div class="spacer"></div>
     <span class="sync" id="sync" role="status"><span class="led"></span><span class="txt"></span></span>
     <span class="upd" id="upd" hidden></span>
+    <button class="btn icon" id="measBtn" type="button" aria-label="מדידות" title="מדידות">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21H3z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="mbadge" id="measBadge" hidden></span>
+    </button>
     <button class="btn icon" id="archBtn" type="button" aria-label="ארכיון פרויקטים שהסתיימו" title="ארכיון">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
     </button>
     <button class="btn icon" id="logBtn" type="button" aria-label="דוחות שנקלטו ומצב החיבור" title="דוחות שנקלטו">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
     </button>
-    <button class="btn" id="sumBtn" type="button" title="שליחת סיכום במייל: ללא SD, ללא קבצי ייצור וללא SD מאושר (CO בלבד)" aria-label="שליחת סיכום במייל" disabled>
+    <button class="btn icon" id="sumBtn" type="button" title="סיכום במייל – ללא SD, ללא קבצי ייצור וללא SD מאושר (CO בלבד)" aria-label="שליחת סיכום במייל" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
       <span class="lbl">סיכום במייל</span>
     </button>
-    <button class="btn" id="xlsBtn" type="button" aria-label="הורדה לאקסל" disabled>
+    <button class="btn icon" id="xlsBtn" type="button" title="הורדה לאקסל" aria-label="הורדה לאקסל" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8.5 12.5l5 6M13.5 12.5l-5 6"/></svg>
       <span class="lbl">Excel</span>
     </button>
-    <button class="btn" id="pdfBtn" type="button" aria-label="הורדה ל־PDF" disabled>
+    <button class="btn icon" id="pdfBtn" type="button" title="הורדה ל־PDF" aria-label="הורדה ל־PDF" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
       <span class="lbl">PDF</span>
     </button>
@@ -813,6 +848,12 @@ body.printdash .dhead{flex-direction:row!important}
   <div class="sbody"><input class="search archsearch" id="archQ" type="search" placeholder="חיפוש לפי הזמנה, לקוח או פרויקט"><div id="archBody"></div></div>
 </dialog>
 
+<dialog class="settings measdlg" id="measDlg" aria-labelledby="measTitle">
+  <div class="shead"><h2 id="measTitle">מדידות</h2><div class="hact"><button class="btn" type="button" id="measClose">סגירה</button></div></div>
+  <div class="mtools" id="measTools"></div>
+  <div class="sbody" id="measBody"></div>
+</dialog>
+
 <dialog class="settings proddlg" id="prodDlg" aria-labelledby="pdTitle">
   <div class="shead"><h2 id="pdTitle">עדכון ייצור</h2><div class="hact"><button class="btn" type="button" id="pdClose">סגירה</button></div></div>
   <div class="sbody" id="pdBody"></div>
@@ -844,7 +885,7 @@ body.printdash .dhead{flex-direction:row!important}
 const API_URL = 'https://script.google.com/macros/s/AKfycbwLsRMy7FehHft-VJyo7n_dHk7wDwi_C3_5eIygvEc5qlPkhpJ3sn7Yt_1DE7StWI9rMQ/exec';   // כתובת ה-Web App, מסתיימת ב-/exec
 const API_KEY = '8b3ceb17fd1648dc8879618cb7aa719b';   // המפתח שהודפס בהרצת setup
 /* ===================================================== */
-const VERSION = '2.0.3';
+const VERSION = '2.1.2';
 const MIN_SERVER_VERSION = '1.0.9';   // גרסת הסקריפט המינימלית שהקובץ הזה עובד מולה
 
 /* ===== Shared logic: identical copy in the HTML page and in Google Apps Script ===== */
@@ -1026,7 +1067,7 @@ function doorsApplyReport(hist, report, ts) {
 /* ===== Shared production logic (2.0.1): identical copy in the HTML page and in Google Apps Script ===== */
 var DOORS_STATIONS = ['חיתוך AL', 'כרסום AL', 'הדבקת דו"צ AL', 'הרכבת מסגרת', 'כרסום HPL', 'הדבקה סופית', 'אריזה'];
 var DOORS_TARGET = 200;        // יעד חודשי: תאים 40 מ"מ שהסתיימו
-var DOORS_STUCK_DAYS = 7;      // חדר בייצור שלא התקדם יותר מזה – "תקוע"
+var DOORS_STUCK_DAYS = 15;     // חדר בייצור בלי התקדמות 15 יום ומעלה – "תקוע"
 var DOORS_DAY = 864e5;
 var DOORS_MONTHS_HE = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
 
@@ -1082,7 +1123,7 @@ function doorsDashboard(inp) {
     var key = s.getFullYear() + '-' + doorsPad2(s.getMonth() + 1), ms = (inp.measure || {})[key] || {};
     months.push({ key: key, label: DOORS_MONTHS_HE[s.getMonth()] + ' ' + s.getFullYear(), short: DOORS_MONTHS_HE[s.getMonth()],
       year: s.getFullYear(), start: s.getTime(), end: e.getTime(), current: k === 0,
-      done40: 0, done12: 0, repairs: 0, leadSum: 0, leadN: 0, lead: null,
+      done40: 0, done40SO: 0, done40CO: 0, done12: 0, repairs: 0, leadSum: 0, leadN: 0, lead: null,
       mRooms: Number(ms.rooms) || 0, mCells: Number(ms.cells) || 0 });
   }
   rows.forEach(function (p) {
@@ -1091,13 +1132,20 @@ function doorsDashboard(inp) {
       var M = months[j];
       if (p.done < M.start || p.done >= M.end) continue;
       var c = doorsProdCells(p.cells);
-      if (doorsIs12(p)) M.done12 += c; else M.done40 += c;
+      if (doorsIs12(p)) M.done12 += c; else { M.done40 += c; if (/^SO/i.test(String(p.o || ''))) M.done40SO += c; else M.done40CO += c; }
       if (doorsIsRepair(p)) M.repairs += c;
       if (p.since && p.since <= p.done) { M.leadSum += (p.done - p.since) / DOORS_DAY; M.leadN++; }
       break;
     }
   });
-  months.forEach(function (M) { M.lead = M.leadN ? Math.round(M.leadSum / M.leadN * 10) / 10 : null; });
+  months.forEach(function (M) { M.lead = M.leadN ? Math.round(M.leadSum / M.leadN * 10) / 10 : null; var t = M.done40 + M.done12; M.repairPct = t ? Math.round(M.repairs / t * 100) : null; M.sd = 0; M.sdRev = 0; });
+  /* 2.1.1: שרטוטים שהנדסה הוציאו – כל פעם ש־SD של חדר עבר ל־Y (גם אחרי שירד וחזר = רוויזיה). inp.sd = [[זמן, רוויזיה 0/1], …] */
+  var sdW = 0, sdWRev = 0, sdP = 0;
+  (inp.sd || []).forEach(function (x) {
+    var t = x[0], rv = x[1] ? 1 : 0;
+    if (t >= ws && t < we) { sdW++; sdWRev += rv; } else if (t >= pws && t < ws) sdP++;
+    for (var j = 0; j < months.length; j++) if (t >= months[j].start && t < months[j].end) { months[j].sd++; months[j].sdRev += rv; break; }
+  });
 
   /* 3. חדרים שהסתיימו בשבוע, לפי הזמנה */
   var projOf = {};
@@ -1115,9 +1163,17 @@ function doorsDashboard(inp) {
 
   /* 4. פרויקטים פתוחים בייצור: כל חדר בעמודה של העמדה הבאה שמחכה לו */
   var open = [], waiting = [], stuck = [], wip = 0, wipRooms = 0;
+  var pipe = { cells: 0, rooms: 0, orders: 0 }, sdWait = { cells: 0, rooms: 0, orders: 0 };
   for (i = 0; i <= S; i++) waiting.push({ cells: 0, rooms: 0 });
   (inp.orders || []).forEach(function (o) {
-    var keys = doorsProdKeys(o), row = null;
+    var keys = doorsProdKeys(o), row = null, inPipe = 0, inSd = 0;
+    /* בדרך לייצור = שרטוט מאושר, ממתין לקבצי ייצור (Prod fil). ממתינים לאישור שרטוט = SD Appro */
+    (o.rooms || []).forEach(function (r) {
+      var c = doorsProdCells(r.cells);
+      if (r.stage === 'files') { pipe.cells += c; pipe.rooms++; inPipe = 1; }
+      else if (r.stage === 'sdok') { sdWait.cells += c; sdWait.rooms++; inSd = 1; }
+    });
+    pipe.orders += inPipe; sdWait.orders += inSd;
     (o.rooms || []).forEach(function (r, j) {
       if (r.stage !== 'prod') return;
       var p = prod[keys[j]];
@@ -1131,7 +1187,7 @@ function doorsDashboard(inp) {
       waiting[nx].cells += c; waiting[nx].rooms++;
       wip += c; wipRooms++;
       var last = doorsLastActivity(p);
-      if (last && now - last > DOORS_STUCK_DAYS * DOORS_DAY)
+      if (last && Math.floor((now - last) / DOORS_DAY) >= DOORS_STUCK_DAYS)
         stuck.push({ o: o.id, pj: row.pj, no: String(r.no), desc: r.desc || '', cells: c, station: nx, days: Math.floor((now - last) / DOORS_DAY) });
     });
     if (row) open.push(row);
@@ -1161,13 +1217,361 @@ function doorsDashboard(inp) {
     target: DOORS_TARGET, pace: Math.round(DOORS_TARGET * d.getDate() / dim),
     forecast: d.getDate() ? Math.round((cur ? cur.done40 : 0) / d.getDate() * dim) : 0,
     repairsMonth: cur ? cur.repairs : 0, leadAvg: leadN ? Math.round(leadSum / leadN * 10) / 10 : null,
-    stuck: stuck.length
+    stuck: stuck.length, stuckCells: stuck.reduce(function (s, x) { return s + x.cells; }, 0),
+    pipe: pipe, sdWait: sdWait,
+    sdWeek: sdW, sdWeekRev: sdWRev, sdPrevWeek: sdP, sdMonth: cur ? cur.sd : 0
   };
   return { now: now, weekStart: ws, weekEnd: we, weekLabel: doorsWeekLabel(ws), stations: DOORS_STATIONS.slice(),
     week: week, prevWeek: prev, months: months, finished: finished, open: open, waiting: waiting,
     bottleneck: bottleneck, stuck: stuck, kpi: kpi };
 }
 /* ===== end shared production logic ===== */
+
+/* ===== Shared dashboard rendering (2.0.4): identical copy in the HTML page and in Google Apps Script =====
+   הממשק והמייל השבועי בונים את הדשבורד מאותן פונקציות, כדי שה־PDF במייל ייראה בדיוק כמו בממשק. */
+function drEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function drFmtDT(ms) { var d = new Date(ms); return doorsFmtD(ms) + ' ' + doorsPad2(d.getHours()) + ':' + doorsPad2(d.getMinutes()); }
+var DR_MS = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
+function drTxt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + ' class="' + (o.c || '') + '"' + (o.rtl ? ' style="direction:rtl;unicode-bidi:embed"' : '') + '>' + drEsc(s) + '</text>'; }
+function drMax(arr) { return arr.reduce(function (m, v) { return v > m ? v : m; }, -Infinity); }
+
+function drHbars(items, o) {
+  o = o || {}; var w = o.w || 300, row = o.row || 27, label = o.label || 96, cls = o.cls || 'b1', prev = !!o.prev, hi = o.hi == null ? -1 : o.hi;
+  var h = items.length * row + 10, mx = (o.max || Math.max(1, drMax(items.map(function (i) { return Math.max(i.v, prev ? (i.p || 0) : 0); })))) * 1.08;
+  var right = w - label - 8, len = right - (prev ? 62 : 34);
+  var g = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart" role="img">';
+  items.forEach(function (it, i) {
+    var y = 5 + i * row, bl = Math.round(it.v / mx * len), pl = prev ? Math.round((it.p || 0) / mx * len) : 0;
+    g += drTxt(w - 4, y + row / 2 + 5, it.l, { a: 'start', c: 'lbl', rtl: 1 });
+    g += '<rect x="' + (right - len) + '" y="' + (y + 5) + '" width="' + len + '" height="' + (row - 10) + '" rx="5" class="track"/>';
+    if (prev && pl) g += '<rect x="' + (right - pl) + '" y="' + (y + row - 9) + '" width="' + pl + '" height="3" rx="1.5" class="ghost"/>';
+    if (bl) g += '<rect x="' + (right - bl) + '" y="' + (y + 5) + '" width="' + bl + '" height="' + (row - (prev ? 14 : 10)) + '" rx="5" class="' + (i === hi ? 'bhi' : cls) + '"><title>' + drEsc(it.l) + ': ' + it.v + '</title></rect>';
+    g += drTxt(right - bl - 6, y + row / 2 + 5, String(it.v), { a: 'end', c: 'val' });
+    if (prev && it.p != null) { var d = it.v - (it.p || 0); g += drTxt(right - bl - 10 - String(it.v).length * 7, y + row / 2 + 5, (d > 0 ? '+' : '') + d, { a: 'end', c: 'delta ' + (d > 0 ? 'up' : d < 0 ? 'down' : '') }); }
+  });
+  return g + '</svg>';
+}
+function drVbars(items, o) {
+  o = o || {}; var w = o.w || 300, h = o.h || 215, target = o.target || 0, cls = o.cls || 'b1', stack = !!o.stack;
+  var top = o.pct ? 34 : 24, bot = 36, lft = 26, rgt = 6, ch = h - top - bot, cw = w - lft - rgt, n = items.length;
+  var mx = Math.max(1, target * 1.1, drMax(items.map(function (i) { return i.v + (stack ? (i.v2 || 0) : 0); })));
+  var step = Math.pow(10, Math.floor(Math.log(mx) / Math.LN10)), tick = mx / step > 5 ? step * 2 : mx / step > 2.5 ? step : step / 2;
+  var g = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart" role="img">';
+  for (var t = 0; t <= mx; t += tick) { var yy = top + ch - t / mx * ch; g += '<line x1="' + lft + '" x2="' + (w - rgt) + '" y1="' + yy + '" y2="' + yy + '" class="grid"/>' + drTxt(lft - 6, yy + 4, String(Math.round(t)), { a: 'end', c: 'ax' }); }
+  var bw = Math.min(40, cw / n * .62), every = n > 12 ? 3 : n > 7 ? 2 : 1;
+  items.forEach(function (it, i) {
+    var show = (n - 1 - i) % every === 0, cx = lft + cw * (i + .5) / n, bh = it.v / mx * ch, bh2 = stack ? (it.v2 || 0) / mx * ch : 0, y = top + ch - bh;
+    if (bh) g += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="4" class="' + (it.cur ? cls + ' cur' : it.hit && !stack ? 'bok' : cls) + '"><title>' + drEsc(it.l) + ': ' + it.v + '</title></rect>';
+    if (bh2) g += '<rect x="' + (cx - bw / 2) + '" y="' + (y - bh2) + '" width="' + bw + '" height="' + bh2 + '" rx="4" class="' + (o.cls2 || 'b12') + (it.cur ? ' cur' : '') + '"><title>' + drEsc(it.l) + ': ' + (it.v2 || 0) + '</title></rect>';
+    var tot = it.v + (stack ? (it.v2 || 0) : 0);
+    if (show || n <= 12) g += drTxt(cx, y - bh2 - 5, String(tot), { a: 'middle', c: (n > 8 ? 'val sm' : 'val') + (stack && it.hit ? ' hit' : '') });
+    if (o.pct && it.pct != null && (show || n <= 12)) g += drTxt(cx, y - bh2 - 18, it.pct + '%', { a: 'middle', c: 'pct' });
+    if (show) g += drTxt(cx, h - bot + 15, it.l, { a: 'middle', c: 'ax', rtl: 1 });
+    if (show && it.sub) g += drTxt(cx, h - bot + 29, it.sub, { a: 'middle', c: 'ax2', rtl: 1 });
+  });
+  if (target) { var ty = top + ch - target / mx * ch; g += '<line x1="' + lft + '" x2="' + (w - rgt) + '" y1="' + ty + '" y2="' + ty + '" class="target"/>' + drTxt(w - rgt - 2, ty - 5, 'יעד ' + target, { a: 'start', c: 'tlbl', rtl: 1 }); }
+  return g + '</svg>';
+}
+function drVgroup(items, o) {
+  o = o || {}; var w = o.w || 300, h = o.h || 215, top = 20, bot = 36, lft = 10, rgt = 6, ch = h - top - bot, cw = w - lft - rgt, n = items.length;
+  var mx = Math.max(1, drMax(items.map(function (i) { return Math.max(i.a, i.b); })));
+  var g = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart" role="img"><line x1="' + lft + '" x2="' + (w - rgt) + '" y1="' + (top + ch) + '" y2="' + (top + ch) + '" class="grid"/>';
+  var bw = Math.min(16, cw / n * .32), every = n > 12 ? 3 : n > 7 ? 2 : 1;
+  items.forEach(function (it, i) {
+    var cx = lft + cw * (i + .5) / n, show = (n - 1 - i) % every === 0;
+    [[it.a, 'b1', -1], [it.b, 'b2', 1]].forEach(function (x) {
+      var v = x[0], bh = v / mx * ch;
+      g += '<rect x="' + (cx + (x[2] < 0 ? -bw - 2 : 2)) + '" y="' + (top + ch - bh) + '" width="' + bw + '" height="' + Math.max(bh, 0) + '" rx="3" class="' + x[1] + '"/>' +
+        drTxt(cx + (x[2] < 0 ? -bw / 2 - 2 : bw / 2 + 2), top + ch - bh - 5, String(v), { a: 'middle', c: 'val sm' });
+    });
+    if (show) g += drTxt(cx, h - bot + 15, it.l, { a: 'middle', c: 'ax', rtl: 1 });
+  });
+  return g + '</svg>';
+}
+function drVline(items, o) {
+  o = o || {}; var w = o.w || 300, h = o.h || 215, top = 26, bot = 36, lft = 14, rgt = 14, ch = h - top - bot, cw = w - lft - rgt, n = items.length;
+  var vals = items.map(function (i) { return i.v; }).filter(function (v) { return v != null; }), mx = Math.max(1, drMax(vals.concat([0]))) * 1.15;
+  var pts = [], body = '', every = n > 12 ? 3 : n > 7 ? 2 : 1;
+  items.forEach(function (it, i) {
+    var x = lft + cw * (i + .5) / n;
+    if ((n - 1 - i) % every === 0) body += drTxt(x, h - bot + 15, it.l, { a: 'middle', c: 'ax', rtl: 1 });
+    if (it.v != null) { var y = top + ch - it.v / mx * ch; pts.push([x, y]); body += '<circle cx="' + x + '" cy="' + y + '" r="4" class="dot"/>' + drTxt(x, y - 9, String(it.v), { a: 'middle', c: n > 8 ? 'val sm' : 'val' }); }
+  });
+  var g = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart" role="img"><line x1="' + lft + '" x2="' + (w - rgt) + '" y1="' + (top + ch) + '" y2="' + (top + ch) + '" class="grid"/>';
+  if (pts.length > 1) g += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" class="ln"/>';
+  g += body;
+  if (!pts.length) g += drTxt(w / 2, h / 2, 'אין עדיין נתונים', { a: 'middle', c: 'ax', rtl: 1 });
+  return g + '</svg>';
+}
+/* 2.1.0: קוביה קומפקטית – הכותרת למעלה, המספר והפירוט באותה שורה */
+function drKpi(label, val, sub, cls, extra) { return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><div class="kl">' + label + '</div><div class="kvr"><div class="kv">' + val + '</div>' + (sub ? '<div class="ks">' + sub + '</div>' : '') + (extra || '') + '</div></div>'; }
+/* מקרא: כל פריט מבודד (וסימן כיוון מימין לשמאל אחריו), כדי ש־"CO · SO" לא יתהפך בתוך טקסט עברי */
+/* גרף זעיר בתוך קוביה: עמודה לכל חודש (החודש הנוכחי בהיר) */
+function drSpark(months, key) {
+  var n = months.length, w = 84, h = 30, bw = Math.max(4, Math.floor(w / n) - 3), mx = Math.max(1, drMax(months.map(function (m) { return m[key] || 0; })));
+  return '<svg class="spark" viewBox="0 0 ' + w + ' ' + (h + 11) + '" width="' + w + '" height="' + (h + 11) + '" style="direction:ltr">' + months.map(function (m, i) {
+    var v = m[key] || 0, bh = Math.max(v ? 2 : 0, Math.round(v / mx * h)), x = i * (w / n) + (w / n - bw) / 2;
+    return '<rect x="' + x.toFixed(1) + '" y="' + (h - bh) + '" width="' + bw + '" height="' + bh + '" rx="1.5" class="' + (m.current ? 'b1 cur' : 'b1') + '"><title>' + drEsc(DR_MS[new Date(m.start).getMonth()]) + ': ' + v + '</title></rect>' +
+      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h + 10) + '" text-anchor="middle" class="sv">' + v + '</text>';
+  }).join('') + '</svg>';
+}
+function drLg(cls, t) { return '<span class="lgi"><span class="lg ' + cls + '"></span>' + t + '</span>&#8207;'; }
+function drLink(o) { return (o && o.link) || function (id) { return drEsc(id); }; }
+
+/* כותרת הדשבורד */
+function drHead(D, o) {
+  return '<div class="dhead"><div class="dlogo"><img src="' + o.logo + '" alt="STERN"></div><div class="dtitle"><h2>דוח מחיצות – ייצור' + (o.title2 ? ' · ' + drEsc(o.title2) : '') + '</h2><div class="dsub">שבוע ' + drEsc(D.weekLabel) + ' · נכון ל־' + drEsc(drFmtDT(D.now)) + '</div></div></div>';
+}
+/* שתי הקוביות וחמשת הגרפים בשורה אחת */
+function drTop(D, o) {
+  var K = D.kpi, S = DOORS_STATIONS, wd = K.doneWeek - K.donePrevWeek;
+  var ml = function (m) { return DR_MS[new Date(m.start).getMonth()]; }, ys = function (m, i) { return i === 0 || new Date(m.start).getMonth() === 0 ? String(m.year) : ''; };
+  return '<div class="krow">' +
+    drKpi('בייצור עכשיו', K.wip, 'תאים · ' + K.wipRooms + ' חדרים') +
+    drKpi('הסתיימו בשבוע', K.doneWeek, '<span class="' + (wd >= 0 ? 'up' : 'down') + '">' + (wd >= 0 ? '▲' : '▼') + ' ' + Math.abs(wd) + '</span> מול שבוע קודם<br>(' + K.donePrevWeek + ' תאים)') +
+    drKpi('חדרים תקועים', K.stuck, DOORS_STUCK_DAYS + ' יום ומעלה<br>בלי התקדמות' + (K.stuck ? ' · ' + K.stuckCells + ' תאים' : ''), K.stuck ? 'warn' : '') +
+    drKpi('בדרך לייצור', K.pipe.cells, 'תאים · ' + K.pipe.rooms + ' חדרים<br>' + K.pipe.orders + ' הזמנות · שרטוט מאושר') +
+    drKpi('ממתינים לאישור שרטוט', K.sdWait.rooms, 'חדרים · ' + K.sdWait.orders + ' הזמנות<br>' + K.sdWait.cells + ' תאים') +
+    drKpi('שרטוטים שהנדסה הוציאו', K.sdWeek, 'בשבוע · ' + K.sdWeekRev + ' מהם רוויזיות<br>שבוע קודם ' + K.sdPrevWeek + ' · החודש ' + K.sdMonth, 'sdk', drSpark(D.months, 'sd')) +
+    '</div><div class="drow">' +
+    '<section class="dcard"><h3>תאים לשבוע לפי עמדה</h3><div class="dnote">הקו הדק: שבוע קודם</div>' + drHbars(D.week.map(function (x, i) { return { l: S[i], v: x.cells, p: D.prevWeek[i].cells }; }), { prev: true, w: 260 }) + '</section>' +
+    '<section class="dcard"><h3>תאים 40 מ"מ שהסתיימו</h3><div class="dnote">יעד ' + K.target + ' · ' + drLg('b1', 'CO') + ' · ' + drLg('b2', 'SO') + '</div>' + drVbars(D.months.map(function (m, i) { return { l: ml(m), sub: ys(m, i), v: m.done40CO, v2: m.done40SO, cur: m.current, hit: m.done40 >= K.target }; }), { target: K.target, stack: true, cls2: 'b2', w: 364, h: 230 }) + '</section>' +
+    '<section class="dcard"><h3>תאים לתיקון</h3><div class="dnote">לפי חודש · % מסך התאים שהסתיימו</div>' + drVbars(D.months.map(function (m, i) { return { l: ml(m), sub: ys(m, i), v: m.repairs, pct: m.repairPct, cur: m.current }; }), { cls: 'br', pct: true, w: 260, h: 230 }) + '</section>' +
+    '<section class="dcard"><h3>מדידות חדרים</h3><div class="dnote">' + (o.measureOn ? 'מדידה ראשונה בלבד' : 'אין עדיין נתונים') + ' · ' + drLg('b1', 'חדרים') + ' · ' + drLg('b2', 'תאים') + '</div>' + drVgroup(D.months.map(function (m) { return { l: ml(m), a: m.mRooms, b: m.mCells }; }), { w: 364, h: 230 }) + '</section>' +
+    '<section class="dcard"><h3>זמן ייצור ממוצע</h3><div class="dnote">ימים מכניסה לייצור ועד Done</div>' + drVline(D.months.map(function (m) { return { l: ml(m), v: m.lead }; }), { w: 260, h: 230 }) + '</section></div>';
+}
+function drFinished(D, o) {
+  var L = drLink(o), tc = 0, tr = 0;
+  D.finished.forEach(function (f) { tc += f.cells; tr += f.rooms.length; });
+  return '<section class="dcard wide dfin"><div class="dch"><h3>הסתיימו בשבוע ' + drEsc(D.weekLabel) + '</h3><div class="dtot"><b>' + tc + '</b> תאים · <b>' + tr + '</b> חדרים · ' + D.finished.length + ' הזמנות</div></div>' +
+    (D.finished.length ? '<div class="tw"><table class="dt"><thead><tr><th>מספר הזמנה</th><th>שם הפרויקט</th><th class="num">חדרים</th><th class="num">תאים</th><th>פירוט חדרים (תאים)</th></tr></thead><tbody>' +
+      D.finished.map(function (f) {
+        return '<tr><td class="oidc">' + L(f.o) + '</td><td>' + drEsc(f.pj) + '</td><td class="num">' + f.rooms.length + '</td><td class="num b">' + f.cells + '</td><td class="rooms">' +
+          f.rooms.map(function (r) { return '<span class="rm ' + (r.repair ? 'rep' : '') + '">' + drEsc(r.no) + '<i>' + r.cells + '</i></span>'; }).join('') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="note">לא הסתיימו חדרים בשבוע הזה.</p>') + '</section>';
+}
+function drOpen(D, o) {
+  var L = drLink(o), S = DOORS_STATIONS, tot = [], all = 0, i;
+  for (i = 0; i <= S.length; i++) tot.push(0);
+  D.open.forEach(function (x) { all += x.total; x.st.forEach(function (s, j) { tot[j] += s.cells; }); });
+  var stuck = {}; D.stuck.forEach(function (s) { stuck[s.o + '|' + s.no] = 1; });
+  return '<section class="dcard wide dopen"><div class="dch"><h3>פרויקטים פתוחים בייצור</h3><div class="dtot">' + (o && o.hint ? '<span class="hint">לחיצה על שורה פותחת את עדכון החדרים · </span>' : '') + '<b>' + all + '</b> תאים · ' + D.open.length + ' הזמנות</div></div>' +
+    (D.open.length ? '<div class="tw"><table class="dt open"><thead><tr><th>מספר הזמנה</th><th>שם הפרויקט</th><th class="num">סה״כ</th>' +
+      S.map(function (s, j) { return '<th class="' + (j === D.bottleneck ? 'bn' : '') + '">' + drEsc(s) + '</th>'; }).join('') + '<th>הושלם</th></tr></thead><tbody>' +
+      D.open.map(function (x) {
+        return '<tr class="oprow" data-oid="' + drEsc(x.o) + '" tabindex="0" title="לחיצה: עדכון העמדות של החדרים"><td class="oidc">' + L(x.o) + '</td><td>' + drEsc(x.pj) + '</td><td class="num b">' + x.total + '</td>' +
+          x.st.map(function (s) { return '<td class="stc">' + (s.cells ? '<b>' + s.cells + '</b><div class="rooms">' + s.rooms.map(function (n) { return '<span class="rm ' + (stuck[x.o + '|' + n] ? 'stk' : '') + '">' + drEsc(n) + '</span>'; }).join('') + '</div>' : '') + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody><tfoot><tr><td colspan="2">סה״כ</td><td class="num b">' + all + '</td>' + tot.map(function (c) { return '<td class="num b">' + (c || '') + '</td>'; }).join('') + '</tr></tfoot></table></div>'
+      : '<p class="note">אין פרויקטים פתוחים בייצור.</p>') + '</section>';
+}
+function drStuck(D, o) {
+  if (!D.stuck.length) return '';
+  var L = drLink(o), S = DOORS_STATIONS;
+  return '<section class="dcard wide dstk"><div class="dch"><h3>חדרים תקועים</h3><div class="dtot">בלי התקדמות ' + DOORS_STUCK_DAYS + ' ימים ומעלה</div></div>' +
+    '<div class="tw"><table class="dt"><thead><tr><th>הזמנה</th><th>פרויקט</th><th>חדר</th><th>תיאור</th><th class="num">תאים</th><th>מחכה ל</th><th class="num">ימים</th></tr></thead><tbody>' +
+    D.stuck.map(function (s) {
+      return '<tr class="oprow" data-oid="' + drEsc(s.o) + '" tabindex="0" title="לחיצה: עדכון העמדות של החדרים"><td class="oidc">' + L(s.o) + '</td><td>' + drEsc(s.pj) + '</td><td><b>' + drEsc(s.no) + '</b></td><td>' + drEsc(s.desc) +
+        '</td><td class="num">' + s.cells + '</td><td>' + (s.station < S.length ? drEsc(S[s.station]) : 'Finish') + '</td><td class="num b red">' + s.days + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+}
+/* שני עמודי ה־PDF: 1) גרפים + הסתיימו בשבוע + חדרים תקועים  2) פרויקטים פתוחים בייצור */
+function drPages(D, o) {
+  return [drHead(D, o) + drTop(D, o) + '<div class="ptables">' + drFinished(D, o) + drStuck(D, o) + '</div>',
+          drHead(D, { logo: o.logo, title2: 'פרויקטים פתוחים' }) + drOpen(D, o)];
+}
+/* הערכת גובה עמוד (בפיקסלים, ברוחב 1400) – לשרת, שבו אין דפדפן למדוד. עדיף להעריך מעט יותר מדי (קטן יותר) מאשר לגלוש לדף נוסף */
+function drEstimate(D) {
+  var lines = function (n, cap) { return Math.max(1, Math.ceil(n / Math.max(1, cap))); };
+  var p1 = 62 + 8 + 70 + 8 + 236 + 8 + 16 + 26 + 24 + D.finished.reduce(function (s, f) { return s + 5 + 21 * lines(f.rooms.length, 20); }, 0);
+  if (!D.finished.length) p1 += 10;
+  if (D.stuck.length) p1 += 8 + 16 + 26 + 24 + D.stuck.reduce(function (s, x) { return s + 5 + 21 * lines(String(x.desc || '').length + String(x.pj || '').length, 150); }, 0);
+  var ns = DOORS_STATIONS.length + 1, mx = [], tot = 0, j;
+  for (j = 0; j < ns; j++) { mx[j] = 1; D.open.forEach(function (x) { if (x.st[j]) mx[j] = Math.max(mx[j], x.st[j].rooms.length); }); tot += mx[j]; }
+  var cap = mx.map(function (m) { return Math.max(1, Math.floor((Math.max(60, 960 * m / tot) - 12) / 40)); });
+  var p2 = 62 + 8 + 16 + 26 + 24 + 24 + D.open.reduce(function (s, x) { var m = 1; x.st.forEach(function (c, k) { if (c.rooms.length) m = Math.max(m, lines(c.rooms.length, cap[k])); }); return s + 19 + 20 * m; }, 0);
+  return [Math.round(p1 * 1.04 + 10), Math.round(p2 * 1.04 + 10)];
+}
+/* מסמך HTML מלא ל־PDF (A4 לרוחב, כל עמוד מוקטן כך שייכנס בדף אחד ובמרכזו) */
+function drPdfHtml(D, o) {
+  var pages = drPages(D, o), est = drEstimate(D);
+  /* 2.1.0: אותו גודל לשני העמודים – לפי העמוד הגבוה מביניהם */
+  var zz = Math.min.apply(null, est.map(function (h) { return Math.min(1060 / 1400, (DR_PAGE_H - 10) / h); })).toFixed(4), z = est.map(function () { return zz; });
+  return '<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><title>דוח ייצור</title><style>' + DR_CSS + DR_PDF_CSS + '</style></head><body class="pdfdoc">' +
+    pages.map(function (p, i) { return '<div class="pwrap"><div class="ppage dash" style="zoom:' + z[i] + '">' + p + '</div></div>'; }).join('') +
+    '<scr' + 'ipt>(function(){try{var P=document.querySelectorAll(".ppage"),z=1060/1400,i;for(i=0;i<P.length;i++){P[i].style.zoom=1;var h=P[i].scrollHeight;if(h>0)z=Math.min(z,(' + DR_PAGE_H + '-6)/h);}for(i=0;i<P.length;i++)P[i].style.zoom=z.toFixed(4);}catch(x){}})();</scr' + 'ipt>' +
+    '</body></html>';
+}
+var DR_PAGE_H = 728; /* גובה שימושי בדף A4 לרוחב עם שוליים 7 מ"מ, בפיקסלים (194mm) */
+var DR_PDF_CSS = '@page{size:A4 landscape;margin:7mm}html,body{margin:0;padding:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}' +
+  '.pwrap{width:283mm;height:194mm;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always}.pwrap:last-child{break-after:auto;page-break-after:auto}' +
+  '.ppage{width:1400px;display:flex;flex-direction:column;gap:8px}.ptables{display:flex;flex-direction:column;gap:8px}' +
+  '.dhead{padding:8px 14px!important}.dlogo img{height:26px!important}.dtitle h2{font-size:18px!important}.dcard.wide{padding:8px 10px!important}.hint,.copybtn{display:none!important}' +
+  'table.dt{font-size:11px}table.dt th{padding:4px 6px;font-size:10.5px}table.dt td{padding:3px 6px}.rm{font-size:10px;padding:0 4px}table.dt.open td.stc{min-width:0}';
+/* עיצוב הדשבורד (מצב בהיר) – זהה לממשק */
+var DR_CSS = 'body{font-family:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.45;color:#17232B;direction:rtl}' +
+  '.dash{--sb:#006085;--sbh:#006085;--sb2:#4f9cc0;--sb3:#cfe4ee;--sb4:#eef6fa;--rep:#8b1d1d;--amber:#e39b2d;--okg:#2e8b57;--surface:#fff;--surface-2:#F4F6F8;--ink:#17232B;--muted:#5B6873;--line:#D4DBE1;--s-meas:#D2574A;--accent:#1D6BAA}' +
+  '.dhead{display:flex;align-items:center;gap:16px;background:var(--sbh);color:#fff;border-radius:12px;padding:14px 20px}.dlogo{background:#fff;border-radius:10px;padding:8px 12px;display:grid;place-items:center}.dlogo img{height:34px;display:block}' +
+  '.dtitle h2{margin:0;font-size:22px}.dsub{opacity:.85;font-size:13.5px}' +
+  '.krow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr);gap:8px}.kpi .spark{flex:none;margin-inline-start:auto;display:block}.spark .b1{fill:var(--sb)}.spark .cur{opacity:.55}.spark .sv{font-size:8.5px;fill:var(--muted)}.drow{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.4fr 1fr;gap:8px;align-items:stretch}.kpi.warn:before{background:var(--s-meas)}.kpi.warn .kv{color:var(--s-meas)}' +
+  '.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 8px;position:relative;overflow:hidden}.kvr{display:flex;align-items:center;gap:10px}.kvr .kv{flex:none}.kvr .ks{margin:0;line-height:1.3}.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--sb)}' +
+  '.kl{font-size:12px;color:var(--muted);font-weight:600}.kv{font-size:24px;font-weight:800;color:var(--sb);line-height:1.15;margin-top:1px}.ks{font-size:11.5px;color:var(--muted);margin-top:2px}.up{color:var(--okg);font-weight:700}.down{color:var(--s-meas);font-weight:700}' +
+  '.dcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}.dcard h3{margin:0;font-size:14px;color:var(--sb)}.dnote{font-size:11px;color:var(--muted);margin:1px 0 6px}' +
+  '.dch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}.dtot{font-size:13px;color:var(--muted)}.dtot b{color:var(--sb);font-size:15px}.note{color:var(--muted);font-size:13px;margin:4px 0}' +
+  '.lgi{white-space:nowrap;unicode-bidi:isolate}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 0 -1px 4px}.lg.b1{background:var(--sb)}.lg.b2{background:var(--sb2)}' +
+  'svg.chart{width:100%;height:auto;display:block;overflow:visible;direction:ltr;font-family:inherit}svg.chart .lbl{font-size:11.5px;fill:var(--ink)}svg.chart .val{font-size:11.5px;font-weight:700;fill:var(--ink)}svg.chart .val.sm{font-size:9.5px}svg.chart .val.hit{fill:var(--okg)}svg.chart .pct{font-size:9.5px;font-weight:600;fill:var(--rep)}' +
+  'svg.chart .ax{font-size:10.5px;fill:var(--muted)}svg.chart .ax2{font-size:10px;fill:var(--muted)}svg.chart .delta{font-size:9.5px;fill:var(--muted)}svg.chart .delta.up{fill:var(--okg)}svg.chart .delta.down{fill:var(--s-meas)}' +
+  'svg.chart .track{fill:var(--sb4)}svg.chart .b1{fill:var(--sb)}svg.chart .b2{fill:var(--sb2)}svg.chart .b12{fill:var(--sb3)}svg.chart .b1.cur{opacity:.62}svg.chart .bok{fill:var(--okg)}svg.chart .br{fill:var(--rep)}svg.chart .br.cur{opacity:.62}' +
+  'svg.chart .bhi{fill:var(--amber)}svg.chart .ghost{fill:var(--ink);opacity:.35}svg.chart .grid{stroke:var(--line);stroke-width:1}svg.chart .target{stroke:var(--amber);stroke-width:2;stroke-dasharray:7 5}svg.chart .tlbl{font-size:10px;font-weight:700;fill:var(--amber)}' +
+  'svg.chart .ln{fill:none;stroke:var(--sb);stroke-width:2.5}svg.chart .dot{fill:#fff;stroke:var(--sb);stroke-width:2.5}' +
+  'table.dt{width:100%;border-collapse:collapse;font-size:13px}table.dt th{background:var(--sb);color:#fff;font-weight:600;padding:8px 9px;text-align:right;white-space:nowrap;font-size:12.5px}table.dt th.bn{background:var(--amber)}' +
+  'table.dt td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}table.dt tbody tr:nth-child(even) td{background:var(--sb4)}table.dt tfoot td{font-weight:700;background:var(--sb3);border-top:2px solid var(--sb)}' +
+  'table.dt .num{text-align:center}table.dt .b{font-weight:700}table.dt .red{color:var(--s-meas)}table.dt .oidc{font-weight:700;direction:ltr;text-align:right;white-space:nowrap;color:var(--sb)}table.dt.open td.stc b{display:block;color:var(--sb)}table.dt.open td{border-left:1px solid #b7c7d2}table.dt.open th{border-left:1px solid rgba(255,255,255,.45)}table.dt.open td:last-child,table.dt.open th:last-child{border-left:0}' +
+  '.oidc a{color:var(--sb);text-decoration:none}.rooms{display:flex;flex-wrap:wrap;gap:3px}.rm{display:inline-flex;align-items:center;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}' +
+  '.rm i{font-style:normal;color:var(--muted);font-size:11px}.rm i:before{content:"·";margin-inline-end:2px}.rm.rep{border-color:var(--rep);color:var(--rep)}.rm.stk{background:#f6dcd9;border-color:var(--s-meas)}';
+
+/* תמונות קטנות לגרפים במייל (פיקסל בצבע אחד, ונקודה לגרף הקו): עמודות מתמונות נראות זהה ב־Outlook וב־Gmail */
+var DR_PX = {"sb": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mNgSGgFAAFJAOZ/y0PjAAAAAElFTkSuQmCC", "sb2": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mPwn3MAAALpAazITUweAAAAAElFTkSuQmCC", "sb3": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mM4/+QdAAUnAqJE7ek1AAAAAElFTkSuQmCC", "sb4": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mN49+0XAAW0At+seJwaAAAAAElFTkSuQmCC", "rep": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mPolpUFAAH8AMZMg8KwAAAAAElFTkSuQmCC", "red": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mO4FO4FAANyAXS8dphQAAAAAElFTkSuQmCC", "gray": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mPomjwTAANhAbd9SzMHAAAAAElFTkSuQmCC", "line": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mO4cvshAAUXApGTE9YGAAAAAElFTkSuQmCC", "amber": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mN4PFsXAAQQAaxM/Vx9AAAAAElFTkSuQmCC", "ok": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mPQ6w4HAAH7ARFK28dFAAAAAElFTkSuQmCC", "dot": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEn0lEQVR42p2WXYid1RWGn7X2/n7OcSYlVSPUtheT9AdTRUWMKJpgMWkbf3LRk14EtdgwBUEE9cb6cxxjRakXraOFmbs0NNAZaNEQUWnMDBWUVmvpZQuidy3tnKnmzHzn+9l79eLMTGbiqMH39tt7rffd37vXu+Hz0JlxjE8lm34bn0rAhC+EbleBs5vv7Y5wz7Oj3PPsKPf9ass5a/2GteuwefdOxzE7GwA4/Mw+NN1NuXwYkRyzSJIqTf0WME9aTTM98d919eyzG4yPJ0xP1/x44haS9oMY+/AJVMVwqwBm4FNwHgZLC4i+wPuvPsX8fEO3q0xMxNVyftPidz75A3z+MqijHkTqMjpVp7rCR4SmKaNVpaF6Ie3RLmP7rmHbtjuGCkxAbKOC1WM5NLGfVuslQhRiiOrURzMoSqibs7pbOT71hBDNzCpaIxnl8kneLw+wbacxezCy5oBOx3HZZcaHegO+/QYhKDHgvGpYGgCw75pvc932SwGoQmDq9Hv0/t2DkRxEIcaa1mjC8scn+M1jt68Slg3s7z4yR9beTTlo1KuPSwW3XL6Dh269nr1XbN9wmgv9gsk/vsPPT7xJaAI4xSI1WZ5QDPZw7JF5OjNO6Mw4Zg8G7np6L2nyGnUVnBNnRcn1O8eY+9mdOBGiQYxx7T97pwCc+Ns/uf0Xx3F5SggWSDOlGrxJdvF3Wdwala2LQ7+rfR+fGBABYjSe+uEenAhVE1AZFk2c4p1iBmUTuO3Kb3DTFTsI/QLnVKkrQK6DM19i9mBQpn9ac+8LF2B2iLIQ58SH5ZLv7drJ7m99nRCN1LtPXiABr4qZceTAjWRZChYFrCFvK2V5GGCoc7AkCG0AFYGqZs83v4YZRLNPvewqgoiwa+wr5FvahBCHthRxQH62wZBTvZ5eUTfIeU6ZQR2weC6RYb1hgzIXjBFW2crQiueLECO2XqkIGCPDBp0Zx5cpweZIUpoYI+2c6dPv0esX6IqDNkO9Uvj5U+/QX/iIJPEYolRlDZweNti6qEzeX2LyCs5jkZgknoV/LTB56l2cCiFGQjRsZQyZGVUTSZ1S1A2Tr/8Za2U0IRqqjro8Q7Hj1LDB9HgDCLH6LYOlHqrahGg62uK5l//Eib/+g8QpTgVZUS8ipF7pLRX86Nd/oLd4BucdZjQkqSE6CbMwPpXIhiF395EnGNnapf+/UlQzCwGawN7vjPHArTewa/uliEDdBF58412ef/0v9BY/RvIMixZxXolhmUq+yvGHF8HWfCJ0Okp2bY6vf0fe3k/Rr1FNBLDlAWQJWy5owYp1+72PIM/QxBGDRdSBaqSpDnD00ZMbZ9H6sOh0HCNXvUTW3s+gHwCcqoZoQlwb83jvCTGamTW4JEElUBd3cLR7cn1gySYxCXMoY9nv8eltQ7tUgDWymlbDie9RJ/gUYtOjLu7iaPfk2nGvYOMMmJ835ubggzn45ePHufrmtxG5GNVLSPIWSebwiSPNHTEIMSwQ6uc4MzjE8Sf+TqfjOHas+fxMPjdfx6cuovrPTxDJiBZotZVB8TZL1VvMTvTX1K+LyvNDZ8adx+vDf9bT5f8e2SOZdJxn5QAAAABJRU5ErkJggg=="};
+
+/* ===== גוף המייל (2.1.0): אותו דשבורד, בנוי מטבלאות. העמודות בגרפים הן תמונות פיקסל צבעוניות במידות מדויקות,
+   כי Outlook לא מצייר רקעים וגבהים של תאים בצורה אמינה. o.img(k) – כתובת התמונה (במייל: cid:px_k) · o.logo · o.link · o.note */
+function drEmailHtml(D, o) {
+  o = o || {};
+  var C = { sb: '#006085', sb2: '#4f9cc0', sb3: '#cfe4ee', sb4: '#eef6fa', rep: '#8b1d1d', amber: '#e39b2d', ok: '#2e8b57', red: '#D2574A', ink: '#17232B', muted: '#5B6873', line: '#D4DBE1', bg: '#E8ECEF', s2: '#F4F6F8' };
+  var F = "font-family:Arial,'Segoe UI',Helvetica,sans-serif;", K = D.kpi, S = DOORS_STATIONS, L = drLink(o), e = drEsc;
+  var img = o.img || function (k) { return 'data:image/png;base64,' + DR_PX[k]; };
+  var T = function (attrs) { return '<table role="presentation" cellpadding="0" cellspacing="0" border="0"' + (attrs || '') + '>'; };
+  var px = function (k, w, h) { w = Math.round(w); h = Math.round(h); if (w <= 0 || h <= 0) return ''; return '<img src="' + img(k) + '" width="' + w + '" height="' + h + '" alt="" style="display:block;width:' + w + 'px;height:' + h + 'px;border:0;outline:none">'; };
+  var tx = function (t, st, extra) { return '<div' + (extra || '') + ' style="' + F + st + '">' + t + '</div>'; };
+  var lg = function (c, t) { return '<span style="color:' + c + ';font-size:13px">■</span>&nbsp;' + t + '&#8207;'; };
+  var ml = function (m) { return DR_MS[new Date(m.start).getMonth()]; };
+  var ys = function (m, i) { return i === 0 || new Date(m.start).getMonth() === 0 ? String(m.year) : ''; };
+  var W = 1180, GAP = 8, FR = [1, 1.4, 1, 1.4, 1], frs = 5.8, unit = (W - GAP * 6) / frs;
+  var cw = FR.map(function (f) { return Math.floor(unit * f); });           // רוחב כל כרטיס גרף
+  var CH = 130;                                                              // גובה אזור העמודות
+  var card = function (i, title, note, inner) {
+    return '<td valign="top" width="' + cw[i] + '" bgcolor="#ffffff" style="width:' + cw[i] + 'px;background:#ffffff;border:1px solid ' + C.line + ';border-radius:12px;padding:9px 10px;vertical-align:top">' +
+      tx(title, 'font-size:14px;font-weight:700;color:' + C.sb + ';text-align:right', ' dir="rtl"') + tx(note, 'font-size:11px;color:' + C.muted + ';margin:1px 0 8px;text-align:right', ' dir="rtl"') + inner + '</td>';
+  };
+  /* עמודות לפי חודש, משמאל לימין כמו בממשק */
+  var months = D.months.map(function (m, i) { return { m: m, l: ml(m), sub: ys(m, i) }; });
+  var vcols = function (width, fn) {
+    var n = months.length, colw = Math.floor(width / n);
+    return T(' width="' + width + '" dir="ltr" style="direction:ltr"') + '<tr>' + months.map(function (x, i) { return '<td width="' + colw + '" valign="bottom" align="center" style="vertical-align:bottom;padding:0">' + fn(x, colw) + '</td>'; }).join('') + '</tr>' +
+      '<tr>' + months.map(function () { return '<td style="padding:0">' + px('line', colw, 1) + '</td>'; }).join('') + '</tr>' +
+      '<tr>' + months.map(function (x) { return '<td align="center" dir="rtl" style="' + F + 'font-size:10.5px;color:' + C.muted + ';padding-top:4px;text-align:center">' + e(x.l) + (x.sub ? '<br><span style="font-size:10px">' + e(x.sub) + '</span>' : '<br>&nbsp;') + '</td>'; }).join('') + '</tr></table>';
+  };
+  var val = function (t, color, size) { return tx(t, 'font-size:' + (size || 11) + 'px;font-weight:700;color:' + (color || C.ink) + ';text-align:center;padding-bottom:2px;white-space:nowrap'); };
+  var stackImgs = function (parts, bw) { return T(' align="center"') + parts.filter(function (p) { return Math.round(p[1]) > 0; }).map(function (p) { return '<tr><td style="padding:0;line-height:0;font-size:0">' + px(p[0], bw, p[1]) + '</td></tr>'; }).join('') + '</table>'; };
+  /* 1. תאים לשבוע לפי עמדה */
+  var c0w = cw[0] - 20, labW = 70, valW = 40, trW = c0w - labW - valW;
+  var wmax = Math.max(1, drMax(D.week.map(function (x, i) { return Math.max(x.cells, D.prevWeek[i].cells); })));
+  var c1 = T(' width="' + c0w + '" dir="rtl"') + D.week.map(function (x, i) {
+    var p = D.prevWeek[i].cells, d = x.cells - p, bw = Math.round(x.cells / wmax * trW), pw = Math.round(p / wmax * trW);
+    return '<tr><td width="' + labW + '" dir="rtl" style="' + F + 'font-size:11.5px;color:' + C.ink + ';padding:4px 0 4px 6px;white-space:nowrap;text-align:right">' + e(S[i]) + '</td>' +
+      '<td width="' + trW + '" bgcolor="' + C.sb4 + '" style="background:' + C.sb4 + ';padding:0;vertical-align:middle" align="right">' +
+      T(' align="right"') + '<tr><td style="padding:0;line-height:0;font-size:0">' + (px('sb', bw, 13) || px('sb4', 1, 13)) + '</td></tr><tr><td style="padding:0;line-height:0;font-size:0">' + px('sb4', 1, 2) + '</td></tr><tr><td style="padding:0;line-height:0;font-size:0">' + (px('gray', pw, 3) || px('sb4', 1, 3)) + '</td></tr></table></td>' +
+      '<td width="' + valW + '" dir="rtl" style="' + F + 'font-size:11.5px;font-weight:700;color:' + C.ink + ';padding:0 5px;white-space:nowrap;text-align:right">' + x.cells +
+      ' <span style="font-size:9.5px;font-weight:400;color:' + (d > 0 ? C.ok : d < 0 ? C.red : C.muted) + '">' + (d > 0 ? '+' : '') + d + '</span></td></tr>';
+  }).join('') + '</table>';
+  /* 2. תאים 40 מ"מ: CO (כהה, למטה) + SO (בהיר, למעלה). הסה"כ בירוק כשעומדים ביעד */
+  var m40 = Math.max(1, K.target, drMax(D.months.map(function (m) { return m.done40; })));
+  var c2 = vcols(cw[1] - 20, function (x, colw) {
+    var m = x.m, bw = Math.min(30, Math.round(colw * .62));
+    return val(String(m.done40), m.done40 >= K.target ? C.ok : C.ink) + stackImgs([['sb2', m.done40SO / m40 * CH], ['sb', m.done40CO / m40 * CH]], bw);
+  });
+  /* 3. תאים לתיקון + אחוז מסך התאים שהסתיימו */
+  var mr = Math.max(1, drMax(D.months.map(function (m) { return m.repairs; })));
+  var c3 = vcols(cw[2] - 20, function (x, colw) {
+    var m = x.m, bw = Math.min(26, Math.round(colw * .62));
+    return (m.repairPct != null ? tx(m.repairPct + '%', 'font-size:9.5px;font-weight:700;color:' + C.rep + ';text-align:center') : '') + val(String(m.repairs)) + stackImgs([['rep', m.repairs / mr * (CH - 16)]], bw);
+  });
+  /* 4. מדידות: חדרים ותאים, זה ליד זה */
+  var mm = Math.max(1, drMax(D.months.map(function (m) { return Math.max(m.mRooms, m.mCells); })));
+  var c4 = vcols(cw[3] - 20, function (x, colw) {
+    var m = x.m, bw = Math.max(8, Math.min(16, Math.floor(colw * .32)));
+    var one = function (v, k) { return '<td valign="bottom" align="center" style="vertical-align:bottom;padding:0 1px">' + val(String(v), C.ink, 9.5) + stackImgs([[k, v / mm * (CH - 6)]], bw) + '</td>'; };
+    return T(' align="center" dir="ltr"') + '<tr>' + one(m.mRooms, 'sb') + one(m.mCells, 'sb2') + '</tr></table>';
+  });
+  /* 5. זמן ייצור ממוצע: נקודה על עמוד דק */
+  var ll = Math.max(1, drMax(D.months.map(function (m) { return m.lead || 0; })));
+  var c5 = vcols(cw[4] - 20, function (x) {
+    var m = x.m; if (m.lead == null) return '&nbsp;';
+    var h = m.lead / ll * (CH - 24);
+    return val(String(m.lead)) + T(' align="center"') + '<tr><td align="center" style="padding:0;line-height:0;font-size:0"><img src="' + img('dot') + '" width="12" height="12" alt="" style="display:block;width:12px;height:12px;border:0"></td></tr>' +
+      (Math.round(h) > 0 ? '<tr><td align="center" style="padding:0;line-height:0;font-size:0">' + px('sb3', 2, h) + '</td></tr>' : '') + '</table>';
+  });
+  /* קוביות קומפקטיות */
+  var wd = K.doneWeek - K.donePrevWeek;
+  var kpi = function (label, v, sub, warn, extra, wpct) {
+    var col = warn ? C.red : C.sb;
+    return '<td valign="top" width="' + (wpct || '15%') + '" bgcolor="#ffffff" dir="rtl" style="background:#ffffff;border:1px solid ' + C.line + ';border-top:4px solid ' + col + ';border-radius:10px;padding:7px 12px;text-align:right;vertical-align:top">' +
+      tx(label, 'font-size:12px;color:' + C.muted + ';font-weight:700;text-align:right') +
+      T(' dir="rtl"') + '<tr><td dir="rtl" style="' + F + 'font-size:24px;font-weight:800;color:' + col + ';line-height:1.15;padding-left:10px;white-space:nowrap;vertical-align:middle">' + v + '</td>' +
+      '<td dir="rtl" style="' + F + 'font-size:11.5px;color:' + C.muted + ';line-height:1.3;vertical-align:middle;text-align:right">' + sub + '</td>' + (extra ? '<td style="padding-right:8px;vertical-align:bottom">' + extra + '</td>' : '') + '</tr></table></td>';
+  };
+  /* גרף זעיר לשרטוטים לפי חודש */
+  var sdmx = Math.max(1, drMax(D.months.map(function (m) { return m.sd || 0; })));
+  var spark = T(' dir="ltr"') + '<tr>' + D.months.map(function (m) { var v = m.sd || 0; return '<td valign="bottom" align="center" style="vertical-align:bottom;padding:0 1px;line-height:0;font-size:0">' + (px(m.current ? 'sb2' : 'sb', 9, Math.max(v ? 2 : 0, v / sdmx * 26)) || px('line', 9, 1)) + '</td>'; }).join('') + '</tr>' +
+    '<tr>' + D.months.map(function (m) { return '<td align="center" style="' + F + 'font-size:8.5px;color:' + C.muted + ';padding-top:2px">' + (m.sd || 0) + '</td>'; }).join('') + '</tr></table>';
+  var kpis = '<tr>' + kpi('בייצור עכשיו', K.wip, 'תאים · ' + K.wipRooms + ' חדרים') +
+    kpi('הסתיימו בשבוע', K.doneWeek, '<span style="color:' + (wd >= 0 ? C.ok : C.red) + ';font-weight:700">' + (wd >= 0 ? '▲' : '▼') + '&nbsp;' + Math.abs(wd) + '</span> מול שבוע קודם (' + K.donePrevWeek + ')') +
+    kpi('חדרים תקועים', K.stuck, DOORS_STUCK_DAYS + ' יום ומעלה בלי התקדמות' + (K.stuck ? ' · ' + K.stuckCells + ' תאים' : ''), K.stuck > 0) +
+    kpi('בדרך לייצור', K.pipe.cells, 'תאים · ' + K.pipe.rooms + ' חדרים<br>' + K.pipe.orders + ' הזמנות · שרטוט מאושר') +
+    kpi('ממתינים לאישור שרטוט', K.sdWait.rooms, 'חדרים · ' + K.sdWait.orders + ' הזמנות<br>' + K.sdWait.cells + ' תאים') +
+    kpi('שרטוטים שהנדסה הוציאו', K.sdWeek, 'בשבוע · ' + K.sdWeekRev + ' מהם רוויזיות<br>שבוע קודם ' + K.sdPrevWeek + ' · החודש ' + K.sdMonth, false, spark, '22%') + '</tr>';
+  var charts = '<tr>' + card(0, 'תאים לשבוע לפי עמדה', 'הקו האפור: שבוע קודם', c1) +
+    card(1, 'תאים 40 מ"מ שהסתיימו', 'יעד ' + K.target + ' &nbsp;' + lg(C.sb, 'CO') + ' &nbsp;' + lg(C.sb2, 'SO') + ' &nbsp;<span style="color:' + C.ok + ';font-weight:700">ירוק</span> = עמדו ביעד', c2) +
+    card(2, 'תאים לתיקון', 'לפי חודש · % מסך התאים שהסתיימו', c3) +
+    card(3, 'מדידות חדרים', (o.measureOn ? 'מדידה ראשונה בלבד' : 'אין עדיין נתונים') + ' &nbsp;' + lg(C.sb, 'חדרים') + ' &nbsp;' + lg(C.sb2, 'תאים'), c4) +
+    card(4, 'זמן ייצור ממוצע', 'ימים מכניסה לייצור ועד Done', c5) + '</tr>';
+  /* טבלאות */
+  var th = function (t, x) { return '<th dir="rtl" bgcolor="' + ((x && x.bn) ? C.amber : C.sb) + '" style="' + F + 'background:' + ((x && x.bn) ? C.amber : C.sb) + ';color:#ffffff;font-weight:700;padding:7px 8px;text-align:' + ((x && x.num) ? 'center' : 'right') + ';white-space:nowrap;font-size:12px' + ((x && x.bl) ? ';border-left:1px solid #7fb0c6' : '') + '">' + t + '</th>'; };
+  var td = function (t, x, i) { x = x || {}; var c = 'c' + (i % 2 ? ' z' : '') + (x.num ? ' n' : '') + (x.b ? ' b' : '') + (x.bl ? ' bl' : '') + (x.nw ? ' nw' : '') + (x.color ? ' r' : ''); return '<td class="' + c + '" dir="rtl"' + (i % 2 ? ' bgcolor="' + C.sb4 + '"' : '') + '>' + t + '</td>'; };
+  var chip = function (t, kind) { return '<span class="ch' + (kind ? ' ' + kind : '') + '">' + t + '</span>'; };
+  var oid = function (id) { return '<span style="direction:ltr;unicode-bidi:embed;font-weight:700">' + L(id) + '</span>'; };
+  var B = function (n) { return '<b style="color:' + C.sb + ';font-size:15px">' + n + '</b>'; };
+  var section = function (title, tot, table) {
+    return '<tr><td style="padding:4px 4px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#ffffff" style="background:#ffffff;border:1px solid ' + C.line + ';border-radius:12px;padding:9px 10px">' +
+      T(' width="100%" dir="rtl"') + '<tr><td dir="rtl" style="' + F + 'font-size:15px;font-weight:700;color:' + C.sb + ';text-align:right">' + title + '</td><td dir="rtl" style="' + F + 'font-size:13px;color:' + C.muted + ';text-align:left;white-space:nowrap">' + tot + '</td></tr></table>' +
+      '<div style="height:6px;line-height:6px;font-size:0">&nbsp;</div>' + table + '</td></tr></table></td></tr>';
+  };
+  var tc = 0, tr = 0; D.finished.forEach(function (f) { tc += f.cells; tr += f.rooms.length; });
+  var fin = section('הסתיימו בשבוע ' + e(D.weekLabel), B(tc) + '&nbsp;תאים · ' + B(tr) + '&nbsp;חדרים · ' + D.finished.length + '&nbsp;הזמנות',
+    D.finished.length ? T(' width="100%" dir="rtl"') + '<tr>' + th('מספר הזמנה') + th('שם הפרויקט') + th('חדרים', { num: 1 }) + th('תאים', { num: 1 }) + th('פירוט חדרים (תאים)') + '</tr>' +
+      D.finished.map(function (f, i) { return '<tr>' + td(oid(f.o), { nw: 1 }, i) + td(e(f.pj), {}, i) + td(f.rooms.length, { num: 1 }, i) + td(f.cells, { num: 1, b: 1 }, i) + td(f.rooms.map(function (r) { return chip(e(r.no) + ' <i>· ' + r.cells + '</i>', r.repair ? 'rep' : ''); }).join(' '), {}, i) + '</tr>'; }).join('') + '</table>'
+      : tx('לא הסתיימו חדרים בשבוע הזה.', 'font-size:13px;color:' + C.muted + ';text-align:right', ' dir="rtl"'));
+  var stk = D.stuck.length ? section('חדרים תקועים', DOORS_STUCK_DAYS + ' יום ומעלה בלי התקדמות',
+    T(' width="100%" dir="rtl"') + '<tr>' + th('הזמנה') + th('פרויקט') + th('חדר') + th('תיאור') + th('תאים', { num: 1 }) + th('מחכה ל') + th('ימים', { num: 1 }) + '</tr>' +
+    D.stuck.map(function (x, i) { return '<tr>' + td(oid(x.o), { nw: 1 }, i) + td(e(x.pj), {}, i) + td('<b>' + e(x.no) + '</b>', {}, i) + td(e(x.desc), {}, i) + td(x.cells, { num: 1 }, i) + td(x.station < S.length ? e(S[x.station]) : 'Finish', {}, i) + td(x.days, { num: 1, b: 1, color: C.red }, i) + '</tr>'; }).join('') + '</table>') : '';
+  var tot = [], all = 0, j; for (j = 0; j <= S.length; j++) tot.push(0);
+  var stuckSet = {}; D.stuck.forEach(function (x) { stuckSet[x.o + '|' + x.no] = 1; });
+  D.open.forEach(function (x) { all += x.total; x.st.forEach(function (c, k) { tot[k] += c.cells; }); });
+  var heads = S.concat(['הושלם']);
+  var ft = function (t, num) { return '<td dir="rtl" bgcolor="' + C.sb3 + '" style="' + F + 'font-weight:700;background:' + C.sb3 + ';border-top:2px solid ' + C.sb + ';padding:6px 8px;font-size:12.5px;text-align:' + (num ? 'center' : 'right') + '">' + t + '</td>'; };
+  var opn = section('פרויקטים פתוחים בייצור', B(all) + '&nbsp;תאים · ' + D.open.length + '&nbsp;הזמנות',
+    D.open.length ? T(' width="100%" dir="rtl"') + '<tr>' + th('מספר הזמנה', { bl: 1 }) + th('שם הפרויקט', { bl: 1 }) + th('סה״כ', { num: 1, bl: 1 }) + heads.map(function (h, k) { return th(e(h), { bn: k === D.bottleneck, bl: k < heads.length - 1 }); }).join('') + '</tr>' +
+      D.open.map(function (x, i) {
+        return '<tr>' + td(oid(x.o), { nw: 1, bl: 1 }, i) + td(e(x.pj), { bl: 1 }, i) + td(x.total, { num: 1, b: 1, bl: 1 }, i) +
+          x.st.map(function (c, k) { return td(c.cells ? '<b class="sb">' + c.cells + '</b><br>' + c.rooms.map(function (n) { return chip(e(n), stuckSet[x.o + '|' + n] ? 'stk' : ''); }).join(' ') : '', { bl: k < x.st.length - 1 }, i); }).join('') + '</tr>';
+      }).join('') + '<tr>' + ft('סה״כ') + ft('') + ft(all, 1) + tot.map(function (c) { return ft(c || '', 1); }).join('') + '</tr></table>'
+      : tx('אין פרויקטים פתוחים בייצור.', 'font-size:13px;color:' + C.muted + ';text-align:right', ' dir="rtl"'));
+  var head = '<tr><td style="padding:4px 4px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + C.sb + '" style="background:' + C.sb + ';border-radius:12px;padding:12px 18px">' +
+    T(' width="100%" dir="rtl"') + '<tr><td width="150" style="padding-left:14px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#ffffff" style="background:#ffffff;border-radius:10px;padding:7px 11px"><img src="' + o.logo + '" alt="STERN" height="30" style="display:block;height:30px;border:0"></td></tr></table></td>' +
+    '<td dir="rtl" style="' + F + 'color:#ffffff;text-align:right"><div style="font-size:21px;font-weight:700;color:#ffffff">דוח מחיצות – ייצור</div><div style="font-size:13px;color:#d6e8f0">שבוע ' + e(D.weekLabel) + ' · נכון ל־' + e(drFmtDT(D.now)) + '</div></td></tr></table></td></tr></table></td></tr>';
+  var grid = function (rows) { return '<tr><td><table role="presentation" width="100%" dir="rtl" cellpadding="0" cellspacing="' + GAP + '" border="0" style="border-collapse:separate;margin:-' + GAP + 'px 0 0">' + rows + '</table></td></tr>'; };
+  return '<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>' +
+    'td.c{font-family:Arial,Helvetica,sans-serif;padding:6px 8px;border-bottom:1px solid ' + C.line + ';vertical-align:top;text-align:right;font-size:12.5px;color:' + C.ink + ';background:#ffffff}' +
+    'td.z{background:' + C.sb4 + '}td.n{text-align:center}td.b{font-weight:700}td.bl{border-left:1px solid #b7c7d2}td.nw{white-space:nowrap}td.r{color:' + C.red + ';font-weight:700}b.sb{color:' + C.sb + '}' +
+    'span.ch{display:inline-block;border:1px solid ' + C.line + ';background:' + C.s2 + ';color:' + C.ink + ';border-radius:5px;padding:0 5px;margin:1px;font-size:11.5px;white-space:nowrap}' +
+    'span.ch i{font-style:normal;color:' + C.muted + '}span.rep{border-color:' + C.rep + ';color:' + C.rep + '}span.stk{border-color:' + C.red + ';background:#f6dcd9}' +
+    '</style></head><body style="margin:0;padding:0;background:' + C.bg + '">' +
+    T(' width="100%" bgcolor="' + C.bg + '" style="background:' + C.bg + '"') + '<tr><td align="center" style="padding:12px 6px">' +
+    T(' width="' + W + '" dir="rtl" style="width:' + W + 'px;max-width:' + W + 'px"') +
+    head + grid(kpis) + grid(charts) + '<tr><td style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>' + fin + stk + opn +
+    (o.note ? '<tr><td dir="rtl" style="' + F + 'font-size:12px;color:' + C.muted + ';padding:8px 6px;text-align:right">' + o.note + '</td></tr>' : '') +
+    '</table></td></tr></table></body></html>';
+}
+/* ===== end shared dashboard rendering ===== */
 
 
 
@@ -1282,7 +1686,7 @@ function applyRemote(d){
   ARCH=new Set(d.archived||[]);
   if(d.report){DATA=prep({...d.report,orders:d.report.orders.filter(o=>!ARCH.has(o.id))});FILENAME=(d.source&&d.source.fileName)||''}
   if(d.production){PROD={};d.production.forEach(p=>PROD[p.key]=p)}
-  MEASURE=d.measure||{};
+  MEASURE=d.measure||{};SDEV=d.sd||[];MEAS_ALERTS=d.measureAlerts||0;if(typeof paintMeasBadge==='function')paintMeasBadge();
   paintUpdated(d.source);
   HIST={last:d.reportTs||0,rooms:d.history||{}};
   WORK={};(d.work||[]).forEach(w=>{if(w.staff||w.status)WORK[w.stage+'|'+w.key]={staff:w.staff||'',status:w.status||'',by:w.by,at:w.at}});
@@ -1424,8 +1828,8 @@ function workRooms(o,stage){
 
 /* ---------- tabs ---------- */
 function renderTabs(){
-  const tabs=[{k:'main',label:'סיכום הזמנות'},...Object.entries(WORK_TABS).map(([k,v])=>({k,label:v.label,dot:SMAP[k].c,n:DATA?DATA.orders.reduce((s,o)=>s+o.rooms.filter(r=>r.stage===k).length,0):0})),{k:'prod',label:'ייצור',dot:'var(--s-prod)',n:prodCount()}];
-  $('#tabs').innerHTML=tabs.map(t=>`<button class="tab" role="tab" aria-selected="${st.tab===t.k||(t.k==='prod'&&st.tab==='dash')}" data-tab="${t.k}">${t.dot?`<span class="dot" style="background:${t.dot}"></span>`:''}${t.label}${t.n!=null?`<span class="cnt" title="חדרים">${t.n}</span>`:''}</button>`).join('');
+  const tabs=[{k:'main',label:'סיכום הזמנות'},...Object.entries(WORK_TABS).map(([k,v])=>({k,label:v.label,dot:SMAP[k].c,n:DATA?DATA.orders.reduce((s,o)=>s+o.rooms.filter(r=>r.stage===k).length,0):0})),{k:'prod',label:'ייצור',dot:'var(--s-prod)',n:prodCount()},{k:'dash',label:'דוח מחיצות',cls:'dashtab',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'}];
+  $('#tabs').innerHTML=tabs.map(t=>`<button class="tab ${t.cls||''}" role="tab" aria-selected="${st.tab===t.k}" data-tab="${t.k}">${t.icon||''}${t.dot?`<span class="dot" style="background:${t.dot}"></span>`:''}${t.label}${t.n!=null?`<span class="cnt" title="חדרים">${t.n}</span>`:''}</button>`).join('');
 }
 function switchTab(t){
   st.sorts[st.tab]={sort:st.sort,dir:st.dir};
@@ -1762,7 +2166,7 @@ $('#mailSend').addEventListener('click',async()=>{
 });
 
 /* ---------- export: Excel + PDF ---------- */
-const tabLabel=t=>t==='main'?'סיכום הזמנות':t==='prod'?'ייצור':t==='dash'?'דשבורד ייצור':WORK_TABS[t].label;
+const tabLabel=t=>t==='main'?'סיכום הזמנות':t==='prod'?'ייצור':t==='dash'?'דוח מחיצות':WORK_TABS[t].label;
 const fileStamp=()=>{const m=String(DATA.reportDate||'').match(/(\d{2})\/(\d{2})\/(\d{2,4})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;const d=new Date();return [d.getDate(),d.getMonth()+1,d.getFullYear()%100].map(x=>String(x).padStart(2,'0')).join('-')};
 const exportName=()=>`תכנית עבודה דלתות - ${tabLabel(VIEW.tab)} - ${fileStamp()}`;
 function orderWorkVals(o,stage){
@@ -1893,7 +2297,7 @@ const STERN_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATUAAABgCAYAAAB8
    ===================================================================== */
 const STN=DOORS_STATIONS;
 const PROD_MIN_SERVER='2.0.1';
-let PROD={}, ARCH=new Set(), MEASURE={}, USER=store.get('doors-user','');
+let SDEV=[], PROD={}, ARCH=new Set(), MEASURE={}, USER=store.get('doors-user','');
 const vnum2=v=>String(v||'0').split('.').map(Number).reduce((s,x)=>s*1000+(x||0),0);
 const prodServerOK=()=>!remote()||(SERVER_VERSION&&vnum2(SERVER_VERSION)>=vnum2(PROD_MIN_SERVER));
 
@@ -1914,7 +2318,7 @@ function prodItem(k){
   return {key:k,o:x.o.id,no:x.r.no,desc:x.r.desc,cells:x.r.cells,cu:x.o.customer,pj:x.o.project,since:prodSinceOf(x.r)};
 }
 function newProd(k){const it=prodItem(k);return {key:k,o:it.o||'',no:String(it.no||''),desc:it.desc||'',cells:it.cells||0,cu:it.cu||'',pj:it.pj||'',st:STN.map(()=>0),done:0,notes:'',since:it.since||Date.now(),src:'',by:'',at:0}}
-function isStuck(r){const p=PROD[r.pkey];const last=Math.max(doorsLastActivity(p),prodSinceOf(r));return last&&Date.now()-last>DOORS_STUCK_DAYS*DOORS_DAY}
+function isStuck(r){const p=PROD[r.pkey];const last=Math.max(doorsLastActivity(p),prodSinceOf(r));return !!last&&Math.floor((Date.now()-last)/DOORS_DAY)>=DOORS_STUCK_DAYS}
 function stuckDays(r){const p=PROD[r.pkey];const last=Math.max(doorsLastActivity(p),prodSinceOf(r));return last?Math.floor((Date.now()-last)/DOORS_DAY):0}
 
 /* ---------- שם משתמש (עד שיהיו משתמשים אמיתיים) ---------- */
@@ -1992,8 +2396,7 @@ function prodControls(){
   return `<input class="search" id="pq" type="search" placeholder="חיפוש הזמנה, פרויקט או חדר" value="${esc(st.pq)}">
   <div class="seg" role="radiogroup" aria-label="תצוגה"><button type="button" role="radio" aria-checked="${st.pmode==='table'}" data-pmode="table">טבלה</button><button type="button" role="radio" aria-checked="${st.pmode==='station'}" data-pmode="station">מצב עמדה</button></div>
   <label class="toggle"><input type="checkbox" id="pstuck" ${st.pstuck?'checked':''}> רק תקועים (${DOORS_STUCK_DAYS}+ ימים)</label>
-  ${userChip()}
-  <button class="btn primary solid" id="dashBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>דשבורד</button>`;
+  ${userChip()}`;
 }
 function prodWarn(){return prodServerOK()?'':`<p class="merr">כדי לעבוד בלשונית ייצור צריך לעדכן את הסקריפט בגוגל לגרסה ${PROD_MIN_SERVER} ומעלה. עד אז אפשר רק לצפות.</p>`}
 function renderProd(){
@@ -2122,123 +2525,24 @@ function prodAfterRender(){
    ===================================================================== */
 function dashData(){
   return doorsDashboard({orders:DATA.orders.map(o=>({id:o.id,customer:o.customer,project:o.project,rooms:o.rooms.map(r=>({no:r.no,desc:r.desc,cells:r.cells,stage:r.stage}))})),
-    prod:PROD,now:Date.now(),weekStart:st.dw||doorsDefaultWeek(Date.now()),months:st.dm,measure:MEASURE});
+    prod:PROD,now:Date.now(),weekStart:st.dw||doorsDefaultWeek(Date.now()),months:st.dm,measure:MEASURE,sd:SDEV});
 }
 function dashControls(){
   const cur=st.dw||doorsDefaultWeek(Date.now()), now0=doorsWeekStart(Date.now()), opts=[];
   for(let i=0;i<52;i++){const w=doorsAddDays(now0,-7*i);opts.push(`<option value="${w}" ${w===cur?'selected':''}>${i===0?'השבוע · ':i===1?'שבוע שעבר · ':''}${doorsWeekLabel(w)}</option>`)}
-  return `<button class="btn" id="dashBack" type="button">→ חזרה לייצור</button>
-  <div class="wnav"><button class="btn icon" type="button" data-wnav="-1" aria-label="שבוע קודם">‹</button><select class="sel" id="dweek" aria-label="שבוע">${opts.join('')}</select><button class="btn icon" type="button" data-wnav="1" aria-label="שבוע הבא" ${cur>=now0?'disabled':''}>›</button></div>
+  return `<div class="wnav"><button class="btn icon" type="button" data-wnav="-1" aria-label="שבוע קודם">‹</button><select class="sel" id="dweek" aria-label="שבוע">${opts.join('')}</select><button class="btn icon" type="button" data-wnav="1" aria-label="שבוע הבא" ${cur>=now0?'disabled':''}>›</button></div>
   <label class="dm">חודשים בגרפים <select class="sel" id="dmonths">${[3,6,12,24].map(n=>`<option ${n===st.dm?'selected':''}>${n}</option>`).join('')}</select></label>
   <span class="spacer"></span>
   <button class="btn" id="dashMail" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>שליחה במייל</button>`;
 }
-/* --- גרפים (SVG) --- */
-const SVGNS='http://www.w3.org/2000/svg';
-const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" ${o.a?`text-anchor="${o.a}"`:''} class="${o.c||''}" ${o.rtl?'style="direction:rtl;unicode-bidi:embed"':''}>${esc(s)}</text>`;
-function hbars(items,{w=300,row=27,label=96,max,cls='b1',prev=false,hi=-1,unit=''}={}){
-  const h=items.length*row+10, mx=(max||Math.max(1,...items.map(i=>Math.max(i.v,prev?(i.p||0):0))))*1.08, right=w-label-8, len=right-(prev?62:34);
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="chart" role="img">`;
-  items.forEach((it,i)=>{
-    const y=5+i*row, bl=Math.round(it.v/mx*len), pl=prev?Math.round((it.p||0)/mx*len):0;
-    g+=txt(w-4,y+row/2+5,it.l,{a:'start',c:'lbl',rtl:1});
-    g+=`<rect x="${right-len}" y="${y+5}" width="${len}" height="${row-10}" rx="5" class="track"/>`;
-    if(prev&&pl)g+=`<rect x="${right-pl}" y="${y+row-9}" width="${pl}" height="3" rx="1.5" class="ghost"><title>שבוע קודם: ${it.p}</title></rect>`;
-    if(bl)g+=`<rect x="${right-bl}" y="${y+5}" width="${bl}" height="${row-(prev?14:10)}" rx="5" class="${i===hi?'bhi':cls}"><title>${esc(it.l)}: ${it.v}${unit}</title></rect>`;
-    g+=txt(right-bl-6,y+row/2+5,String(it.v),{a:'end',c:'val'});
-    if(prev){const d=it.v-(it.p||0);if(it.p!=null)g+=txt(right-bl-10-String(it.v).length*7,y+row/2+5,(d>0?'+':'')+d,{a:'end',c:'delta '+(d>0?'up':d<0?'down':'')})}
-  });
-  return g+'</svg>';
-}
-function vbars(items,{w=300,h=215,target=0,cls='b1',stack=false,unit=''}={}){
-  const top=24,bot=36,lft=26,rgt=6,ch=h-top-bot,cw=w-lft-rgt,n=items.length;
-  const mx=Math.max(1,target*1.1,...items.map(i=>i.v+(stack?(i.v2||0):0)));
-  const step=Math.pow(10,Math.floor(Math.log10(mx)));const tick=mx/step>5?step*2:mx/step>2.5?step:step/2;
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="chart" role="img">`;
-  for(let t=0;t<=mx;t+=tick){const y=top+ch-t/mx*ch;g+=`<line x1="${lft}" x2="${w-rgt}" y1="${y}" y2="${y}" class="grid"/>`+txt(lft-6,y+4,String(Math.round(t)),{a:'end',c:'ax'})}
-  const bw=Math.min(40,cw/n*.62), every=n>12?3:n>7?2:1;
-  items.forEach((it,i)=>{
-    const show=(n-1-i)%every===0;
-    const cx=lft+cw*(i+.5)/n, bh=it.v/mx*ch, bh2=stack?(it.v2||0)/mx*ch:0, y=top+ch-bh;
-    if(bh)g+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${bh}" rx="4" class="${it.cur?cls+' cur':it.hit?'bok':cls}"><title>${esc(it.l)}: ${it.v}${unit}</title></rect>`;
-    if(bh2)g+=`<rect x="${cx-bw/2}" y="${y-bh2}" width="${bw}" height="${bh2}" rx="4" class="b12"><title>12 מ"מ: ${it.v2}</title></rect>`;
-    if(show||n<=12)g+=txt(cx,y-bh2-5,String(it.v),{a:'middle',c:n>8?'val sm':'val'});
-    if(show)g+=txt(cx,h-bot+15,it.l,{a:'middle',c:'ax',rtl:1});
-    if(show&&it.sub)g+=txt(cx,h-bot+29,it.sub,{a:'middle',c:'ax2',rtl:1});
-  });
-  if(target){const y=top+ch-target/mx*ch;g+=`<line x1="${lft}" x2="${w-rgt}" y1="${y}" y2="${y}" class="target"/>`+txt(w-rgt-2,y-5,'יעד '+target,{a:'start',c:'tlbl',rtl:1})}
-  return g+'</svg>';
-}
-function vgroup(items,{w=300,h=215}={}){
-  const top=20,bot=36,lft=10,rgt=6,ch=h-top-bot,cw=w-lft-rgt,n=items.length,mx=Math.max(1,...items.flatMap(i=>[i.a,i.b]));
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="chart" role="img"><line x1="${lft}" x2="${w-rgt}" y1="${top+ch}" y2="${top+ch}" class="grid"/>`;
-  const bw=Math.min(16,cw/n*.32), every=n>12?3:n>7?2:1;
-  items.forEach((it,i)=>{const cx=lft+cw*(i+.5)/n, show=(n-1-i)%every===0;
-    [[it.a,'b1',-1],[it.b,'b2',1]].forEach(([v,c,s])=>{const bh=v/mx*ch;g+=`<rect x="${cx+(s<0?-bw-2:2)}" y="${top+ch-bh}" width="${bw}" height="${Math.max(bh,0)}" rx="3" class="${c}"/>`+txt(cx+(s<0?-bw/2-2:bw/2+2),top+ch-bh-5,String(v),{a:'middle',c:'val sm'})});
-    if(show)g+=txt(cx,h-bot+15,it.l,{a:'middle',c:'ax',rtl:1});
-  });
-  return g+'</svg>';
-}
-function vline(items,{w=300,h=215,unit=''}={}){
-  const top=26,bot=36,lft=14,rgt=14,ch=h-top-bot,cw=w-lft-rgt,n=items.length,vals=items.map(i=>i.v).filter(v=>v!=null),mx=Math.max(1,...vals)*1.15;
-  let g=`<svg viewBox="0 0 ${w} ${h}" class="chart" role="img"><line x1="${lft}" x2="${w-rgt}" y1="${top+ch}" y2="${top+ch}" class="grid"/>`, pts=[];
-  const every=n>12?3:n>7?2:1;
-  items.forEach((it,i)=>{const x=lft+cw*(i+.5)/n;if((n-1-i)%every===0)g+=txt(x,h-bot+15,it.l,{a:'middle',c:'ax',rtl:1});if(it.v!=null){const y=top+ch-it.v/mx*ch;pts.push([x,y]);g+=`<circle cx="${x}" cy="${y}" r="4" class="dot"/>`+txt(x,y-9,it.v+unit,{a:'middle',c:n>8?'val sm':'val'})}});
-  if(pts.length>1)g=g.replace('class="grid"/>',`class="grid"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" class="ln"/>`);
-  if(!pts.length)g+=txt(w/2,h/2,'אין עדיין נתונים',{a:'middle',c:'ax',rtl:1});
-  return g+'</svg>';
-}
-function kpiTile(label,val,sub,extra=''){return `<div class="kpi"><div class="kl">${label}</div><div class="kv">${val}</div>${sub?`<div class="ks">${sub}</div>`:''}${extra}</div>`}
+/* הדשבורד נבנה מ־dash_render (אותו קוד כמו ב־PDF שנשלח במייל) */
+function dashOpts(){return {link:plink,logo:STERN_LOGO,measureOn:Object.keys(MEASURE||{}).length>0}}
 function renderDash(){
-  const D=dashData(), K=D.kpi, S=STN.length;
+  const D=dashData(), o=dashOpts();
   VIEW={tab:'dash',list:[]};DASH=D;
-  const wd=K.doneWeek-K.donePrevWeek;
-  const MS=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
-  const ml=m=>MS[new Date(m.start).getMonth()], ys=(m,i)=>i===0||new Date(m.start).getMonth()===0?String(m.year):'';
-  let h=`<div class="dash">
-  <div class="dhead"><div class="dlogo"><img src="${STERN_LOGO}" alt="STERN"></div><div class="dtitle"><h2>דוח מחיצות – ייצור</h2><div class="dsub">שבוע ${esc(D.weekLabel)} · נכון ל־${esc(fmtDT(D.now))}</div></div></div>
-  <div class="drow">
-    <div class="kcol">
-      ${kpiTile('בייצור עכשיו',K.wip,`${K.wipRooms} חדרים`)}
-      ${kpiTile('הסתיימו בשבוע',K.doneWeek,`<span class="${wd>=0?'up':'down'}">${wd>=0?'▲':'▼'} ${Math.abs(wd)}</span> מול שבוע קודם (${K.donePrevWeek})`)}
-    </div>
-    <section class="dcard"><h3>תאים לשבוע לפי עמדה</h3><div class="dnote">הקו הדק: שבוע קודם</div>${hbars(D.week.map((x,i)=>({l:STN[i],v:x.cells,p:D.prevWeek[i].cells})),{prev:true})}</section>
-    <section class="dcard"><h3>תאים 40 מ"מ שהסתיימו</h3><div class="dnote">לפי חודש · יעד ${K.target} · החודש עד היום</div>${vbars(D.months.map((m,i)=>({l:ml(m),sub:ys(m,i),v:m.done40,v2:m.done12,cur:m.current,hit:m.done40>=K.target})),{target:K.target,stack:true})}</section>
-    <section class="dcard"><h3>תאים לתיקון</h3><div class="dnote">לפי חודש · "תיקון" בהערה או בתיאור</div>${vbars(D.months.map((m,i)=>({l:ml(m),sub:ys(m,i),v:m.repairs,cur:m.current})),{cls:'br'})}</section>
-    <section class="dcard"><h3>מדידות חדרים</h3><div class="dnote">${Object.keys(MEASURE||{}).length?'לפי חודש':'יחובר בהמשך'} · <span class="lg b1"></span>חדרים <span class="lg b2"></span>תאים</div>${vgroup(D.months.map(m=>({l:ml(m),a:m.mRooms,b:m.mCells})))}</section>
-    <section class="dcard"><h3>זמן ייצור ממוצע</h3><div class="dnote">ימים מכניסה לייצור ועד Done</div>${vline(D.months.map(m=>({l:ml(m),v:m.lead})))}</section>
-  </div>
-  <div class="dtables">
-  ${dashFinishedTable(D)}
-  ${dashOpenTable(D)}
-  ${D.stuck.length?dashStuckTable(D):''}
-  </div>
-  </div>`;
-  return h;
+  return `<div class="dash">${drHead(D,o)}${drTop(D,o)}<div class="dtables">${drFinished(D,o)}${drOpen(D,Object.assign({hint:1},o))}${drStuck(D,o)}</div></div>`;
 }
 let DASH=null;
-function dashFinishedTable(D){
-  const tc=D.finished.reduce((s,f)=>s+f.cells,0), tr=D.finished.reduce((s,f)=>s+f.rooms.length,0);
-  return `<section class="dcard wide dfin"><div class="dch"><h3>הסתיימו בשבוע ${esc(D.weekLabel)}</h3><div class="dtot"><b>${tc}</b> תאים · <b>${tr}</b> חדרים · ${D.finished.length} הזמנות</div></div>
-  ${D.finished.length?`<div class="tw"><table class="dt"><thead><tr><th>מספר הזמנה</th><th>שם הפרויקט</th><th class="num">חדרים</th><th class="num">תאים</th><th>פירוט חדרים (תאים)</th></tr></thead><tbody>
-  ${D.finished.map(f=>`<tr><td class="oidc">${plink(f.o)}</td><td>${esc(f.pj)}</td><td class="num">${f.rooms.length}</td><td class="num b">${f.cells}</td><td class="rooms">${f.rooms.map(r=>`<span class="rm ${r.repair?'rep':''}" title="${r.repair?'תיקון':''}${r.mm12?' 12 מ"מ':''}">${esc(r.no)}<i>${r.cells}</i></span>`).join('')}</td></tr>`).join('')}
-  </tbody></table></div>`:'<p class="note">לא הסתיימו חדרים בשבוע הזה.</p>'}</section>`;
-}
-function dashOpenTable(D){
-  const S=STN.length, tot=Array(S+1).fill(0);let all=0;
-  D.open.forEach(o=>{all+=o.total;o.st.forEach((s,i)=>tot[i]+=s.cells)});
-  const stuckSet=new Set(D.stuck.map(s=>s.o+'|'+s.no));
-  return `<section class="dcard wide dopen"><div class="dch"><h3>פרויקטים פתוחים בייצור</h3><div class="dtot"><span class="hint">לחיצה על שורה פותחת את עדכון החדרים · </span><b>${all}</b> תאים · ${D.open.length} הזמנות</div></div>
-  ${D.open.length?`<div class="tw"><table class="dt open"><thead><tr><th>מספר הזמנה</th><th>שם הפרויקט</th><th class="num">סה״כ</th>${STN.map((s,i)=>`<th class="${i===D.bottleneck?'bn':''}">${esc(s)}</th>`).join('')}<th>הושלם</th></tr></thead><tbody>
-  ${D.open.map(o=>`<tr class="oprow" data-oid="${esc(o.o)}" tabindex="0" title="לחיצה: עדכון העמדות של החדרים"><td class="oidc">${plink(o.o)}</td><td>${esc(o.pj)}</td><td class="num b">${o.total}</td>${o.st.map(s=>`<td class="stc">${s.cells?`<b>${s.cells}</b><div class="rooms">${s.rooms.map(n=>`<span class="rm ${stuckSet.has(o.o+'|'+n)?'stk':''}">${esc(n)}</span>`).join('')}</div>`:''}</td>`).join('')}</tr>`).join('')}
-  </tbody><tfoot><tr><td colspan="2">סה״כ</td><td class="num b">${all}</td>${tot.map(c=>`<td class="num b">${c||''}</td>`).join('')}</tr></tfoot></table></div>`:'<p class="note">אין פרויקטים פתוחים בייצור.</p>'}</section>`;
-}
-function dashStuckTable(D){
-  return `<section class="dcard wide dstk"><div class="dch"><h3>חדרים תקועים</h3><div class="dtot">בלי התקדמות ${DOORS_STUCK_DAYS} ימים ומעלה</div></div>
-  <div class="tw"><table class="dt"><thead><tr><th>הזמנה</th><th>פרויקט</th><th>חדר</th><th>תיאור</th><th class="num">תאים</th><th>מחכה ל</th><th class="num">ימים</th></tr></thead><tbody>
-  ${D.stuck.map(s=>`<tr class="oprow" data-oid="${esc(s.o)}" tabindex="0" title="לחיצה: עדכון העמדות של החדרים"><td class="oidc">${plink(s.o)}</td><td>${esc(s.pj)}</td><td><b>${esc(s.no)}</b></td><td>${esc(s.desc)}</td><td class="num">${s.cells}</td><td>${s.station<STN.length?esc(STN[s.station]):'Finish'}</td><td class="num b red">${s.days}</td></tr>`).join('')}
-  </tbody></table></div></section>`;
-}
 /* --- חלון עדכון חדרים (מהדשבורד) --- */
 let PD_ID=null;
 function openProdDlg(id){
@@ -2287,15 +2591,20 @@ async function dashExcel(){
     X.writeFile(wb,`דוח ייצור - שבוע ${D.weekLabel.replace(/\//g,'-')}.xlsx`);
   }catch(e){$('#err').textContent=e.message}finally{btn.disabled=false}
 }
+/* PDF: שני עמודים, כל אחד מוקטן לדף A4 לרוחב ובמרכזו.
+   1) גרפים + הסתיימו בשבוע + חדרים תקועים  2) פרויקטים פתוחים בייצור */
 function dashPDF(){
-  const D=DASH||dashData();
+  const D=DASH||dashData(), o=dashOpts();
   const prevTheme=document.documentElement.dataset.theme, prevTitle=document.title;
   document.documentElement.dataset.theme='light';document.title=`דוח ייצור - שבוע ${D.weekLabel.replace(/\//g,'-')}`;
-  document.body.classList.add('printing','printdash');
-  // הכל בדף אחד: מסדרים את הדשבורד לרוחב קבוע ומקטינים כך שייכנס ל־A4 לרוחב
-  const dash=document.querySelector('.dash');
-  if(dash){const W=1400,h=dash.scrollHeight||1;document.documentElement.style.setProperty('--dz',Math.min(1050/W,720/h).toFixed(4))}
-  const done=()=>{if(prevTheme)document.documentElement.dataset.theme=prevTheme;else delete document.documentElement.dataset.theme;document.title=prevTitle;document.body.classList.remove('printing','printdash');document.documentElement.style.removeProperty('--dz');paintThemeBtn();window.removeEventListener('afterprint',done)};
+  const css=document.createElement('style');css.id='prStyle';css.textContent=DR_PDF_CSS+'body.printpages>:not(#printPages):not(#prStyle){display:none!important}#printPages{direction:rtl}';
+  const box=document.createElement('div');box.id='printPages';
+  box.innerHTML=drPages(D,o).map(p=>`<div class="pwrap"><div class="ppage dash">${p}</div></div>`).join('');
+  document.head.appendChild(css);document.body.appendChild(box);document.body.classList.add('printing','printpages');
+  /* אותו גודל לשני העמודים – לפי העמוד הגבוה מביניהם */
+  const pages=[...box.querySelectorAll('.ppage')],z=Math.min(1060/1400,...pages.map(e=>(DR_PAGE_H-6)/(e.scrollHeight||1)));pages.forEach(e=>e.style.zoom=z.toFixed(4));
+  const done=()=>{if(prevTheme)document.documentElement.dataset.theme=prevTheme;else delete document.documentElement.dataset.theme;document.title=prevTitle;
+    document.body.classList.remove('printing','printpages');box.remove();css.remove();paintThemeBtn();window.removeEventListener('afterprint',done)};
   window.addEventListener('afterprint',done);setTimeout(()=>window.print(),80);
 }
 /* --- שליחת הדשבורד במייל --- */
@@ -2380,6 +2689,104 @@ async function importHistory(f){
   }catch(e){say('הייבוא נכשל: '+e.message,'bad')}
 }
 document.addEventListener('change',e=>{if(e.target.id==='histFile'){const f=e.target.files[0];if(f)importHistory(f);e.target.value=''}});
+
+/* =====================================================================
+   מדידות (2.0.7): לוג של כל שורות המדידה שנשלחו מהמאקרו באקסל
+   ===================================================================== */
+const MEAS_MIN_SERVER='2.0.7';
+const MEAS_HEAD=['מספר הזמנה','מספר פרויקט','שם הפרויקט','מספר חדר','תאי שירותים','שם חדר','גוון HPL','גוון AL','גוון פרזול ידיות','סוג מנגנון','RI','LI','RO','LO','משתנות','מחיצה מסיימת','תאריך','רוויזיה לשרטוט זה','מנפיק המדידות'];
+let MEAS={rows:[],trash:false,only:false,q:'',sel:new Set(),loading:false,err:'',sort:'date',dir:-1};
+let MEAS_ALERTS=0;
+function paintMeasBadge(){const b=$('#measBadge');if(!b)return;b.hidden=!MEAS_ALERTS;b.textContent=MEAS_ALERTS>99?'99+':MEAS_ALERTS;$('#measBtn').title=MEAS_ALERTS?`מדידות · ${MEAS_ALERTS} חדרים שלא תואמים לדוח של Priority`:'מדידות'}
+function openMeas(){MEAS.sel.clear();MEAS.trash=false;$('#measDlg').showModal();loadMeas()}
+async function loadMeas(){
+  if(!remote()){MEAS.err='המדידות זמינות רק כשהקובץ מחובר לשרת.';return paintMeas()}
+  if(!(SERVER_VERSION&&vnum2(SERVER_VERSION)>=vnum2(MEAS_MIN_SERVER))){MEAS.err=`המדידות זמינות מגרסה ${MEAS_MIN_SERVER} של הסקריפט בגוגל.`;return paintMeas()}
+  MEAS.loading=true;MEAS.err='';paintMeas();
+  try{const j=await api.post({action:'measureList',deleted:MEAS.trash});MEAS.rows=j.rows||[];
+    if(!MEAS.trash){MEAS_ALERTS=new Set(MEAS.rows.filter(measBad).map(r=>String(r.v[0]).toUpperCase()+'|'+String(r.v[3]).toUpperCase()+(r.v[0]&&r.v[0]!=='0'&&r.v[0]!==0?'':'|'+r.id))).size;paintMeasBadge()}}
+  catch(e){MEAS.err='לא הצלחתי לטעון את המדידות: '+e.message}
+  MEAS.loading=false;MEAS.sel.clear();paintMeas();
+}
+const measErr=r=>r.st==='missing'||r.st==='cells', measBad=r=>measErr(r)&&!r.ign;
+const measDate=v=>typeof v==='number'&&v>1e11?fmtD(v):esc(v);
+const mNum=x=>{const n=Number(x);return x!==''&&x!=null&&!isNaN(n)?n:null};
+/* עמודות החלון: כותרת, ערך למיון, תצוגה */
+const MEAS_COLS=[
+  {k:'date',h:'תאריך',v:r=>typeof r.v[16]==='number'?r.v[16]:(r.recv||0),d:r=>measDate(r.v[16])},
+  {k:'o',h:'מספר הזמנה',v:r=>String(r.v[0]??''),d:r=>r.v[0]&&r.v[0]!=='0'&&r.v[0]!==0?plink(String(r.v[0])):'<span class="mmiss">חסר</span>'},
+  {k:'p',h:'מספר פרויקט',v:r=>String(r.v[1]??''),d:r=>esc(r.v[1])},
+  {k:'pn',h:'שם הפרויקט',v:r=>String(r.v[2]??''),d:r=>esc(r.v[2]),cls:'mtr'},
+  {k:'no',h:'חדר',v:r=>mNum(r.v[3])??String(r.v[3]??''),d:r=>`<b>${esc(r.v[3])}</b>`},
+  {k:'rn',h:'שם חדר',v:r=>String(r.v[5]??''),d:r=>esc(r.v[5]),cls:'mtr'},
+  {k:'c',h:'תאים',v:r=>mNum(r.v[4])??-1,d:r=>`<b>${esc(r.v[4])}</b>`,cls:'num'},
+  {k:'rev',h:'רוויזיה',v:r=>r.rev??0,d:r=>MEAS.trash?'':r.rev?`<span class="rev">רוויזיה ${r.rev}</span>`:'<span class="rev0">0 · ראשונה</span>',hideTrash:1},
+  {k:'st',h:'מצב מול Priority',v:r=>measBad(r)?0:r.ign&&measErr(r)?1:r.st==='ok'?3:2,d:r=>MEAS.trash?'':measBad(r)?`<b>${esc(r.note)}</b>`:r.ign&&measErr(r)?`<span class="mignb" title="${esc('התעלמו מהשגיאה'+(r.ignBy?' · '+r.ignBy:'')+(r.ignAt?' · '+fmtDT(r.ignAt):''))}">התעלמו</span> ${esc(r.note)}`:r.st==='ok'?'<span class="ok">✓ קיים בדוח</span>':esc(r.note),cls:'mtr mwide',hideTrash:1},
+  ...['גוון HPL','גוון AL','גוון פרזול ידיות','סוג מנגנון','RI','LI','RO','LO','משתנות','מחיצה מסיימת'].map((h,i)=>({k:'f'+(6+i),h,v:r=>mNum(r.v[6+i])??String(r.v[6+i]??''),d:r=>esc(r.v[6+i]),cls:i>=4&&i<=8?'num':i<4?'mtr':''})),
+  {k:'drev',h:'רוויזיה לשרטוט',v:r=>mNum(r.v[17])??-1,d:r=>esc(r.v[17]),cls:'num'},
+  {k:'iss',h:'מנפיק',v:r=>String(r.v[18]??''),d:r=>esc(r.v[18])},
+  {k:'recv',h:'התקבל',v:r=>MEAS.trash?(r.delAt||0):(r.recv||0),d:r=>MEAS.trash?`${esc(r.delBy||'')} · ${r.delAt?esc(fmtDT(r.delAt)):''}`:`${r.recv?esc(fmtDT(r.recv)):''}${r.src?' · '+esc(r.src):''}`,cls:'msub'}
+];
+function measFiltered(){
+  const q=MEAS.q.trim().toLowerCase();
+  const L=MEAS.rows.filter(r=>(!MEAS.only||measBad(r))&&(!q||r.v.slice(0,6).concat([r.v[18]]).some(x=>String(x??'').toLowerCase().includes(q))));
+  const col=MEAS_COLS.find(c=>c.k===MEAS.sort)||MEAS_COLS[0], dir=MEAS.dir;
+  const cmp=(a,b)=>{const x=col.v(a),y=col.v(b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'he',{numeric:true}))*dir};
+  return L.sort((a,b)=>cmp(a,b)||((b.recv||0)-(a.recv||0)));
+}
+function paintMeas(){
+  const L=MEAS.loading||MEAS.err?[]:measFiltered(), bad=MEAS.rows.filter(measBad).length;
+  const allShown=L.length>0&&L.every(r=>MEAS.sel.has(r.id));
+  $('#measTitle').textContent=MEAS.trash?'מדידות · סל מחזור':'מדידות';
+  $('#measTools').innerHTML=`<input class="search" id="measQ" type="search" placeholder="חיפוש הזמנה, פרויקט, חדר או מנפיק" value="${esc(MEAS.q)}">
+    ${MEAS.trash?'':`<label class="toggle ${bad?'warn':''}"><input type="checkbox" id="measOnly" ${MEAS.only?'checked':''}> רק לא תואם ל־Priority (${bad})</label>`}
+    <span class="mcount">${MEAS.loading||MEAS.err?'':`${L.length} שורות${L.length!==MEAS.rows.length?` מתוך ${MEAS.rows.length}`:''}${MEAS.sel.size?` · <b>${MEAS.sel.size} מסומנות</b>`:''}`}</span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="measSelAll" ${L.length?'':'disabled'}>${allShown?'ביטול הסימון':`✓ סימון כל המוצגים (${L.length})`}</button>
+    ${MEAS.trash?'':(()=>{const sel=MEAS.rows.filter(r=>MEAS.sel.has(r.id)),nb=sel.filter(measBad).length,ni=sel.filter(r=>r.ign).length;
+      return `<button class="btn" type="button" id="measIgn" ${nb?'':'disabled'} title="החדרים המסומנים לא ייצבעו באדום ולא ייספרו בהתראות. הודעת השגיאה תישאר בעמודה מצב מול Priority">התעלמות מהשגיאה${nb?` (${nb})`:''}</button>${ni?`<button class="btn" type="button" id="measUnign">ביטול התעלמות (${ni})</button>`:''}`})()}
+    <button class="btn" type="button" id="measTrash">${MEAS.trash?'→ חזרה למדידות':'סל מחזור'}</button>
+    <button class="btn ${MEAS.trash?'primary solid':'danger'}" type="button" id="measAct" ${MEAS.sel.size?'':'disabled'}>${MEAS.trash?'שחזור':'מחיקה'}${MEAS.sel.size?` (${MEAS.sel.size})`:''}</button>`;
+  const body=$('#measBody'), keep=[body.scrollTop,body.scrollLeft];
+  if(MEAS.loading){body.innerHTML='<p class="note mpad">טוען…</p>';return}
+  if(MEAS.err){body.innerHTML=`<p class="merr mpad">${esc(MEAS.err)}</p>`;return}
+  if(!L.length){body.innerHTML=`<p class="note mpad">${MEAS.trash?'סל המחזור ריק.':'אין מדידות להצגה.'}</p>`;return}
+  const cols=MEAS_COLS.filter(c=>!(MEAS.trash&&c.hideTrash));
+  body.innerHTML=`<table class="meas"><thead><tr><th class="mck"><input type="checkbox" id="measAll" ${allShown?'checked':''} aria-label="סימון כל המוצגים" title="סימון כל המוצגים"></th>${cols.map(c=>
+    `<th data-sort="${c.k}" class="${c.cls&&c.cls.includes('num')?'num':''} ${MEAS.sort===c.k?'on':''}" title="מיון לפי ${esc(c.h)}">${esc(MEAS.trash&&c.k==='recv'?'נמחק':c.h)}<i>${MEAS.sort===c.k?(MEAS.dir>0?'▲':'▼'):'↕'}</i></th>`).join('')}</tr></thead><tbody>${L.map(r=>
+    `<tr class="${measBad(r)?'mbad':r.ign&&measErr(r)?'mign':r.st==='gone'?'mgone':''}${MEAS.sel.has(r.id)?' msel':''}"><td class="mck"><input type="checkbox" data-mid="${esc(r.id)}" ${MEAS.sel.has(r.id)?'checked':''} aria-label="סימון"></td>${cols.map(c=>{const h=c.d(r);return `<td class="${c.cls||''}"${c.cls&&c.cls.includes('mtr')?` title="${esc(String(h).replace(/<[^>]+>/g,''))}"`:''}>${h}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+    <p class="note mpad">רוויזיה נספרת לפי מספר פרויקט + מספר חדר · <span class="mlegend">אדום</span> = לא קיים בדוח של Priority, חסר מספר הזמנה, או שכמות התאים שונה</p>`;
+  body.scrollTop=keep[0];body.scrollLeft=keep[1];
+}
+$('#measBtn').addEventListener('click',openMeas);
+$('#measClose').addEventListener('click',()=>$('#measDlg').close());
+$('#measDlg').addEventListener('input',e=>{
+  if(e.target.id==='measQ'){MEAS.q=e.target.value;clearTimeout(MEAS.t);MEAS.t=setTimeout(()=>{paintMeas();const q=$('#measQ');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)}
+});
+$('#measDlg').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='measOnly'){MEAS.only=t.checked;MEAS.sel.clear();paintMeas()}
+  else if(t.id==='measAll'){measFiltered().forEach(r=>t.checked?MEAS.sel.add(r.id):MEAS.sel.delete(r.id));paintMeas()}
+  else if(t.dataset.mid){t.checked?MEAS.sel.add(t.dataset.mid):MEAS.sel.delete(t.dataset.mid);paintMeas()}
+});
+$('#measDlg').addEventListener('click',async e=>{
+  if(e.target.closest('#measTrash')){MEAS.trash=!MEAS.trash;MEAS.only=false;loadMeas();return}
+  if(e.target.closest('#measIgn')||e.target.closest('#measUnign')){
+    const on=!!e.target.closest('#measIgn'),ids=MEAS.rows.filter(r=>MEAS.sel.has(r.id)&&(on?measBad(r):r.ign)).map(r=>r.id);
+    if(!ids.length)return;
+    try{const j=await api.post({action:'measureIgnore',ids,on});toast(on?`התעלמות מהשגיאה ב־${j.count} שורות`:`בוטלה ההתעלמות ב־${j.count} שורות`);loadMeas();refreshRemote(true)}
+    catch(err){alert('הפעולה נכשלה: '+err.message)}
+    return}
+  if(e.target.closest('#measSelAll')){const L=measFiltered(),all=L.length&&L.every(r=>MEAS.sel.has(r.id));L.forEach(r=>all?MEAS.sel.delete(r.id):MEAS.sel.add(r.id));paintMeas();return}
+  const th=e.target.closest('th[data-sort]');
+  if(th){const k=th.dataset.sort;if(MEAS.sort===k)MEAS.dir=-MEAS.dir;else{MEAS.sort=k;MEAS.dir=['date','recv','rev','c','drev'].includes(k)?-1:1}paintMeas();return}
+  if(e.target.closest('#measAct')&&MEAS.sel.size){
+    const ids=[...MEAS.sel],n=ids.length;
+    if(!MEAS.trash&&!confirm(`להעביר ${n} שורות מדידה לסל המחזור?\nאפשר לשחזר אותן מכפתור "סל מחזור". הרוויזיות של החדרים יחושבו מחדש.`))return;
+    try{const j=await api.post({action:MEAS.trash?'measureRestore':'measureDelete',ids});toast(MEAS.trash?`שוחזרו ${j.count} שורות`:`${j.count} שורות הועברו לסל המחזור`);loadMeas();refreshRemote(true)}
+    catch(err){alert('הפעולה נכשלה: '+err.message)}
+  }
+});
 
 async function prodExcel(){
   const btn=$('#xlsBtn');btn.disabled=true;
